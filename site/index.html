@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مداد · Midad Studio</title>
+<meta name="claude:search" content="A bilingual Arabic and English website for a sample design studio called Midad, written right to left in Arabic with a button that switches the whole page to English. It shows services, a four-step process, sample work and a contact form, in lapis blue, gold and white inspired by Arabic calligraphy and illuminated manuscripts. A portfolio or agency landing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Reem+Kufi:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: an elegant studio website, calm and confident, few hues, fine detail
+   IDEA an illuminated manuscript page: lapis fields, gold rules, a reed pen writing
+   PICTURE a wide lapis panel with a star-pattern frieze and the word مداد drawn by a qalam
+   COLOUR white paper, lapis #1d358c in full-width bands, gold #d9b45a on lapis only, ink text
+   TYPE Reem Kufi for headings, IBM Plex Sans Arabic for text, Aref Ruqaa for the hero word
+   LAYOUT title across the top, wide picture beneath; bands stack in one column under 600px */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1230);--ink:light-dark(#141a33,#eef0f7);--muted:light-dark(#555c74,#aab1c9);--line:light-dark(#e2e5ef,#253058);--soft:light-dark(#f3f5fb,#111a40);--lapis:light-dark(#1d358c,#16296e);--lapis2:light-dark(#142767,#0e1b4d);--gold:#d9b45a;--gold2:#f0d78f;--on:#f6f3ea}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;overflow-x:clip}
+:root[lang=en] body{font-size:16.5px;line-height:1.6}
+:root[lang=ar] .t[lang=en],:root[lang=en] .t[lang=ar]{display:none}
+h1,h2{font-family:"Reem Kufi","IBM Plex Sans Arabic",sans-serif;font-weight:600;}
+h1,h2,h3{line-height:1.2;margin:0;text-wrap:balance}
+:root[lang=en] h1,:root[lang=en] h2{letter-spacing:-.01em;word-spacing:.12em;line-height:1.08}
+h1{font-size:clamp(34px,5.2vw,58px)}
+h2{font-size:clamp(28px,3.6vw,42px)}
+h3{font-size:20px;font-weight:600}
+p{margin:0}
+a{color:inherit}
+img,svg{max-width:100%}
+.wrap{max-width:1240px;margin-inline:auto}
+.band{padding-block:clamp(48px,7vw,104px);padding-inline:max(5vw,16px)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:24px;padding:12px max(5vw,16px);max-width:none}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 26px/1 "Aref Ruqaa",serif;color:var(--lapis)}
+:root[data-theme=dark] .logo,:root:not([data-theme]) .logo{color:light-dark(var(--lapis),var(--gold2))}
+.logo small{font:500 13px/1 "Reem Kufi",sans-serif;color:var(--muted)}
+.links{display:flex;gap:4px;margin-inline-start:auto;overflow-x:auto}
+.links a{flex:none;text-decoration:none;padding:10px 14px;border-radius:10px;color:var(--muted);font-weight:500}
+.links a:hover{color:var(--ink);background:var(--soft)}
+.lang{flex:none;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:600 15px/1 "IBM Plex Sans Arabic",sans-serif;cursor:pointer}
+.lang:hover{background:var(--ink);color:var(--bg)}
+
+/* hero */
+.hero{padding-bottom:0}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px 64px;align-items:end;margin-bottom:clamp(28px,4vw,48px)}
+.hero .lede{color:var(--muted);font-size:18px;max-width:34em}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;font-weight:600;text-decoration:none;border:1.5px solid var(--lapis);font-family:inherit;font-size:16px;cursor:pointer}
+.btn.main{background:var(--lapis);color:var(--on)}
+.btn.main:hover{background:var(--lapis2)}
+.btn.ghost{color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--ink)}
+.panel{position:relative;background:var(--lapis);border-radius:28px 28px 0 0;overflow:hidden;height:clamp(300px,36vw,440px)}
+.panel svg{position:absolute;inset:0;width:100%;height:100%}
+.stroke{stroke-dasharray:1400;stroke-dashoffset:0;animation:draw 2.4s .3s cubic-bezier(.6,.1,.2,1) both}
+@keyframes draw{from{stroke-dashoffset:1400}}
+@media(prefers-reduced-motion:reduce){.stroke{animation:none}html{scroll-behavior:auto}}
+
+/* services */
+.lapis{background:var(--lapis);color:var(--on)}
+.lapis .muted{color:#c7cfee}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 64px;align-items:end;margin-bottom:44px}
+.head p{color:var(--muted)}
+.lapis .head p{color:#c7cfee}
+.svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid color-mix(in srgb,var(--gold) 55%,transparent)}
+.svc article{padding:28px 0 8px;padding-inline-end:28px}
+.svc article+article{border-inline-start:1px solid color-mix(in srgb,var(--on) 16%,transparent);padding-inline-start:28px}
+.svc svg{width:44px;height:44px;margin-bottom:18px}
+.svc h3{color:var(--gold2);margin-bottom:10px}
+.svc p{color:#d9def3;font-size:16px}
+
+/* process */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;position:relative}
+.steps::before{content:"";position:absolute;inset-inline:0;top:27px;border-top:1.5px dashed var(--line)}
+.steps li{position:relative}
+.num{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--bg);border:1.5px solid var(--lapis);color:var(--lapis);font:600 22px/1 "Reem Kufi",sans-serif;margin-bottom:18px}
+:root:not([data-theme=light]) .num{color:light-dark(var(--lapis),var(--gold2));border-color:light-dark(var(--lapis),var(--gold))}
+.steps h3{margin-bottom:8px}
+.steps p{color:var(--muted);font-size:16px}
+
+/* work */
+.work{background:var(--soft)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.card{background:var(--bg);border-radius:20px;overflow:hidden;border:1px solid var(--line)}
+.card .art{aspect-ratio:4/3;background:var(--lapis)}
+.card .art svg{display:block;width:100%;height:100%}
+.card .txt{padding:20px 22px 24px}
+.card h3{margin-bottom:6px}
+.card p{color:var(--muted);font-size:15.5px}
+.tag{display:inline-block;margin-top:12px;font-size:13.5px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 12px}
+.note{margin-top:20px;font-size:14px;color:var(--muted)}
+
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:40px 72px;align-items:center}
+.quote{font:700 clamp(40px,6vw,76px)/1.3 "Aref Ruqaa",serif;color:var(--lapis)}
+:root:not([data-theme=light]) .quote{color:light-dark(var(--lapis),var(--gold2))}
+:root[lang=en] .quote{font:600 clamp(32px,4.4vw,52px)/1.12 "Reem Kufi",sans-serif;letter-spacing:-.02em}
+.vals{display:grid;gap:22px;margin-top:28px}
+.vals div{padding-inline-start:20px;border-inline-start:2px solid var(--gold)}
+.vals b{display:block;font-weight:600;font-size:18px}
+.vals span{color:var(--muted);font-size:16px}
+
+/* contact */
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px 72px}
+.contact dl{margin:28px 0 0;display:grid;gap:16px}
+.contact dt{font-size:14px;color:#c7cfee}
+.contact dd{margin:0;font-size:18px;direction:ltr;text-align:end;unicode-bidi:isolate}
+:root[lang=en] .contact dd{text-align:start}
+form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;background:var(--bg);color:var(--ink);padding:clamp(20px,3vw,36px);border-radius:24px}
+label{display:grid;gap:6px;font-size:14.5px;font-weight:500}
+label.full{grid-column:1/-1}
+input,select,textarea{font:16px/1.5 inherit;font-family:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:11px 14px;min-height:48px;width:100%}
+textarea{min-height:120px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--lapis);box-shadow:0 0 0 3px color-mix(in srgb,var(--lapis) 22%,transparent)}
+form .btn{grid-column:1/-1;justify-self:start}
+.msg{grid-column:1/-1;font-size:15px;padding:12px 16px;border-radius:12px;background:var(--soft);display:none}
+.msg.on{display:block}
+.msg.err{background:color-mix(in srgb,#c0392b 12%,var(--bg));color:light-dark(#8c2318,#ffb4a8)}
+
+footer{border-top:1px solid var(--line);padding:28px max(5vw,16px);color:var(--muted);font-size:14.5px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:center}
+
+@media(max-width:900px){
+.hero .top,.head,.about,.contact .wrap{grid-template-columns:minmax(0,1fr)}
+.svc{grid-template-columns:repeat(2,minmax(0,1fr))}
+.svc article:nth-child(3){border-inline-start:0;padding-inline-start:0}
+.steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:36px}
+.steps::before{display:none}
+.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+.nav .wrap{flex-wrap:wrap;gap:8px 12px}
+.links{order:3;width:100%;margin-inline-start:0}
+.lang{margin-inline-start:auto}
+.svc,.steps,.grid3,form{grid-template-columns:minmax(0,1fr)}
+.svc article,.svc article+article{border-inline-start:0;padding-inline:0;border-bottom:1px solid color-mix(in srgb,var(--on) 16%,transparent);padding-bottom:24px}
+.panel{border-radius:20px 20px 0 0}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Midad">مداد <small>Midad</small></a>
+    <nav class="links" aria-label="Sections">
+      <a href="#services"><span class="t" lang="ar">الخدمات</span><span class="t" lang="en">Services</span></a>
+      <a href="#process"><span class="t" lang="ar">طريقتنا</span><span class="t" lang="en">Process</span></a>
+      <a href="#work"><span class="t" lang="ar">أعمال</span><span class="t" lang="en">Work</span></a>
+      <a href="#about"><span class="t" lang="ar">عن الاستوديو</span><span class="t" lang="en">About</span></a>
+      <a href="#contact"><span class="t" lang="ar">تواصل</span><span class="t" lang="en">Contact</span></a>
+    </nav>
+    <button class="lang" id="lang" type="button" aria-label="Switch language"><span class="t" lang="ar">English</span><span class="t" lang="en">عربي</span></button>
+  </div>
+</header>
+
+<main id="top">
+<section class="band hero">
+  <div class="wrap">
+    <div class="top">
+      <h1><span class="t" lang="ar">نصمّم هويات ومواقع تتحدث العربية والإنجليزية بنفس الأناقة</span><span class="t" lang="en">Brands and websites that speak Arabic and English with equal grace</span></h1>
+      <div>
+        <p class="lede"><span class="t" lang="ar">مداد استوديو تصميم صغير للشركات والمشاريع في العالم العربي. نبدأ من الحرف العربي، ونبني حوله هوية وموقعًا واضحين ومريحين في اللغتين.</span><span class="t" lang="en">Midad is a small design studio for businesses across the Arab world. We start from Arabic letterforms and build a clear identity and website around them, comfortable in both languages.</span></p>
+        <div class="ctas">
+          <a class="btn main" href="#contact"><span class="t" lang="ar">ابدأ مشروعك</span><span class="t" lang="en">Start a project</span></a>
+          <a class="btn ghost" href="#work"><span class="t" lang="ar">شاهد الأعمال</span><span class="t" lang="en">See the work</span></a>
+        </div>
+      </div>
+    </div>
+    <div class="panel" role="img" aria-label="A reed pen writing the word Midad in gold on a lapis blue manuscript panel">
+      <svg viewBox="0 0 1240 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <g id="star"><path d="M0-17 5-5 17 0 5 5 0 17-5 5-17 0-5-5Z" fill="none" stroke="#d9b45a" stroke-width="1.4"/><rect x="-8" y="-8" width="16" height="16" transform="rotate(45)" fill="none" stroke="#d9b45a" stroke-width="1.1" opacity=".7"/></g>
+          <linearGradient id="glow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a47ad"/><stop offset="1" stop-color="#142767"/></linearGradient>
+          <linearGradient id="reed" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b98b45"/><stop offset=".5" stop-color="#e6c07a"/><stop offset="1" stop-color="#9a6e33"/></linearGradient>
+        </defs>
+        <rect width="1240" height="440" fill="url(#glow)"/>
+        <g id="frieze"></g>
+        <rect x="70" y="74" width="1100" height="300" rx="6" fill="none" stroke="#d9b45a" stroke-width="1.5" opacity=".85"/>
+        <rect x="80" y="84" width="1080" height="280" rx="4" fill="none" stroke="#d9b45a" stroke-width=".8" opacity=".5"/>
+        <path class="stroke" d="M230 300 C 380 330, 520 250, 640 270 S 900 330, 1010 250" fill="none" stroke="#d9b45a" stroke-width="5" stroke-linecap="round" opacity=".9"/>
+        <text x="620" y="250" text-anchor="middle" font-family="Aref Ruqaa, serif" font-weight="700" font-size="168" fill="#f6f3ea">مداد</text>
+        <g transform="translate(1010 250) rotate(-38)">
+          <ellipse cx="190" cy="26" rx="160" ry="9" fill="#0a1546" opacity=".35"/>
+          <path d="M0 0 L36 -9 L300 -9 Q312 0 300 9 L36 9 Z" fill="url(#reed)"/>
+          <path d="M0 0 L36 -9 L36 9 Z" fill="#3b2a16"/>
+          <path d="M40 -9 L300 -9" stroke="#f7e3b0" stroke-width="1.5" opacity=".8"/>
+          <circle cx="0" cy="0" r="4" fill="#d9b45a"/>
+        </g>
+        <circle cx="198" cy="312" r="7" fill="#d9b45a" opacity=".85"/>
+        <circle cx="176" cy="322" r="3.5" fill="#d9b45a" opacity=".6"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="band lapis" id="services">
+  <div class="wrap">
+    <div class="head">
+      <h2><span class="t" lang="ar">ما نقدّمه</span><span class="t" lang="en">What we do</span></h2>
+      <p><span class="t" lang="ar">أربع خدمات مترابطة، لكل منها نسخة عربية وإنجليزية مصممة بعناية، لا ترجمة سريعة.</span><span class="t" lang="en">Four connected services, each designed in Arabic and English from the start rather than translated at the end.</span></p>
+    </div>
+    <div class="svc">
+      <article>
+        <svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18" fill="none" stroke="#d9b45a" stroke-width="2"/><path d="M14 26c4-10 12-10 16 0" fill="none" stroke="#f0d78f" stroke-width="2.5" stroke-linecap="round"/><circle cx="22" cy="15" r="2.5" fill="#f0d78f"/></svg>
+        <h3><span class="t" lang="ar">الهوية البصرية</span><span class="t" lang="en">Brand identity</span></h3>
+        <p><span class="t" lang="ar">شعار بالعربية واللاتينية، ألوان، خطوط، ودليل استخدام واضح لفريقك.</span><span class="t" lang="en">A logo in Arabic and Latin script, colours, typefaces and a clear guide for your team.</span></p>
+      </article>
+      <article>
+        <svg viewBox="0 0 44 44" aria-hidden="true"><rect x="5" y="8" width="34" height="26" rx="3" fill="none" stroke="#d9b45a" stroke-width="2"/><path d="M5 15h34" stroke="#d9b45a" stroke-width="2"/><path d="M12 22h14M12 27h9" stroke="#f0d78f" stroke-width="2.5" stroke-linecap="round"/></svg>
+        <h3><span class="t" lang="ar">المواقع الإلكترونية</span><span class="t" lang="en">Websites</span></h3>
+        <p><span class="t" lang="ar">مواقع سريعة تعمل من اليمين إلى اليسار ومن اليسار إلى اليمين، على الجوال قبل الحاسوب.</span><span class="t" lang="en">Fast sites that work right to left and left to right, built for phones first.</span></p>
+      </article>
+      <article>
+        <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M8 32c6-2 8-14 14-14s6 10 14 8" fill="none" stroke="#f0d78f" stroke-width="2.5" stroke-linecap="round"/><path d="M8 38h28" stroke="#d9b45a" stroke-width="2"/><circle cx="22" cy="10" r="2.5" fill="#d9b45a"/></svg>
+        <h3><span class="t" lang="ar">الخط العربي والطباعة</span><span class="t" lang="en">Arabic typography</span></h3>
+        <p><span class="t" lang="ar">اختيار الخطوط وضبطها، وكتابة عناوين بخط مرسوم خصيصًا لعلامتك.</span><span class="t" lang="en">Choosing and setting typefaces, and custom lettering for your headlines.</span></p>
+      </article>
+      <article>
+        <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M8 10h28v20H20l-8 6v-6H8z" fill="none" stroke="#d9b45a" stroke-width="2" stroke-linejoin="round"/><path d="M14 17h16M14 23h10" stroke="#f0d78f" stroke-width="2.5" stroke-linecap="round"/></svg>
+        <h3><span class="t" lang="ar">المحتوى والتسويق</span><span class="t" lang="en">Content and marketing</span></h3>
+        <p><span class="t" lang="ar">نصوص الموقع ومنشورات التواصل الاجتماعي بصوت واحد في اللغتين.</span><span class="t" lang="en">Website copy and social posts in one voice across both languages.</span></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="process">
+  <div class="wrap">
+    <div class="head">
+      <h2><span class="t" lang="ar">كيف نعمل معك</span><span class="t" lang="en">How we work with you</span></h2>
+      <p><span class="t" lang="ar">مراحل واضحة، وتعرف في كل مرحلة ما الذي ستستلمه ومتى.</span><span class="t" lang="en">Clear stages, and at each one you know what you'll receive and when.</span></p>
+    </div>
+    <ol class="steps">
+      <li><div class="num"><span class="t" lang="ar">١</span><span class="t" lang="en">1</span></div><h3><span class="t" lang="ar">نستمع</span><span class="t" lang="en">Listen</span></h3><p><span class="t" lang="ar">جلسة نتعرف فيها على مشروعك وجمهورك وأهدافك.</span><span class="t" lang="en">A session to learn about your project, audience and goals.</span></p></li>
+      <li><div class="num"><span class="t" lang="ar">٢</span><span class="t" lang="en">2</span></div><h3><span class="t" lang="ar">نرسم</span><span class="t" lang="en">Sketch</span></h3><p><span class="t" lang="ar">اتجاهان مختلفان للتصميم، تختار منهما ونطوّر الأقرب إليك.</span><span class="t" lang="en">Two distinct design directions; you choose one and we refine it.</span></p></li>
+      <li><div class="num"><span class="t" lang="ar">٣</span><span class="t" lang="en">3</span></div><h3><span class="t" lang="ar">نبني</span><span class="t" lang="en">Build</span></h3><p><span class="t" lang="ar">نصمم الصفحات ونكتب المحتوى ونختبرها على الجوال والحاسوب.</span><span class="t" lang="en">We design the pages, write the content and test on phone and desktop.</span></p></li>
+      <li><div class="num"><span class="t" lang="ar">٤</span><span class="t" lang="en">4</span></div><h3><span class="t" lang="ar">نُطلق</span><span class="t" lang="en">Launch</span></h3><p><span class="t" lang="ar">ننشر الموقع ونسلّمك الملفات ودليلًا يسهّل عليك التعديل لاحقًا.</span><span class="t" lang="en">We publish the site and hand over the files and a guide for future edits.</span></p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band work" id="work">
+  <div class="wrap">
+    <div class="head">
+      <h2><span class="t" lang="ar">نماذج من الأعمال</span><span class="t" lang="en">Selected work</span></h2>
+      <p><span class="t" lang="ar">ثلاثة مشاريع توضح كيف يبدو أسلوبنا في مجالات مختلفة.</span><span class="t" lang="en">Three projects showing how our approach looks in different fields.</span></p>
+    </div>
+    <div class="grid3" id="cards"></div>
+    <p class="note"><span class="t" lang="ar">هذه أعمال تجريبية للعرض فقط. استبدلها بمشاريعك الحقيقية.</span><span class="t" lang="en">These are sample projects for display only. Replace them with your real work.</span></p>
+  </div>
+</section>
+
+<section class="band" id="about">
+  <div class="wrap about">
+    <p class="quote"><span class="t" lang="ar">الحرف أولًا، ثم كل شيء آخر.</span><span class="t" lang="en">The letter first, then everything else.</span></p>
+    <div>
+      <h2><span class="t" lang="ar">عن مداد</span><span class="t" lang="en">About Midad</span></h2>
+      <p style="margin-top:14px;color:var(--muted)"><span class="t" lang="ar">المداد هو الحبر الذي كتب به الخطاطون. نؤمن أن العلامة التي تحترم حرفها العربي تكسب ثقة جمهورها، وأن التصميم الجيد يبقى بسيطًا وواضحًا في كل لغة.</span><span class="t" lang="en">Midad is the ink calligraphers wrote with. We believe a brand that respects its Arabic letterforms earns its audience's trust, and that good design stays simple and clear in every language.</span></p>
+      <div class="vals">
+        <div><b><span class="t" lang="ar">لغتان، تصميم واحد</span><span class="t" lang="en">Two languages, one design</span></b><span><span class="t" lang="ar">كل صفحة تُصمَّم بالعربية والإنجليزية معًا من اليوم الأول.</span><span class="t" lang="en">Every page is designed in Arabic and English together from day one.</span></span></div>
+        <div><b><span class="t" lang="ar">بساطة مقصودة</span><span class="t" lang="en">Deliberate simplicity</span></b><span><span class="t" lang="ar">نحذف كل ما لا يخدم زائرك، ونترك مساحة للمهم.</span><span class="t" lang="en">We remove whatever doesn't serve your visitor and leave room for what matters.</span></span></div>
+        <div><b><span class="t" lang="ar">عناية بالتفاصيل</span><span class="t" lang="en">Care in the details</span></b><span><span class="t" lang="ar">محاذاة دقيقة، وخطوط مضبوطة، وصفحات تعمل على كل شاشة.</span><span class="t" lang="en">Precise alignment, well-set type, and pages that work on every screen.</span></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band lapis contact" id="contact">
+  <div class="wrap">
+    <div>
+      <h2><span class="t" lang="ar">لنبدأ مشروعك</span><span class="t" lang="en">Let's start your project</span></h2>
+      <p class="muted" style="margin-top:14px"><span class="t" lang="ar">أخبرنا عن فكرتك وسنرد خلال يومي عمل بخطوات واضحة وتقدير للتكلفة.</span><span class="t" lang="en">Tell us about your idea and we'll reply within two working days with clear next steps and a cost estimate.</span></p>
+      <dl>
+        <div><dt><span class="t" lang="ar">البريد الإلكتروني (مثال)</span><span class="t" lang="en">Email (sample)</span></dt><dd>hello@midad.example</dd></div>
+        <div><dt><span class="t" lang="ar">الهاتف (مثال)</span><span class="t" lang="en">Phone (sample)</span></dt><dd>+966 55 555 0123</dd></div>
+      </dl>
+    </div>
+    <form id="form" novalidate>
+      <label><span><span class="t" lang="ar">الاسم</span><span class="t" lang="en">Name</span></span><input id="f-name" name="name" autocomplete="name" required></label>
+      <label><span><span class="t" lang="ar">البريد الإلكتروني</span><span class="t" lang="en">Email</span></span><input id="f-email" name="email" type="email" autocomplete="email" dir="ltr" required></label>
+      <label class="full"><span><span class="t" lang="ar">نوع المشروع</span><span class="t" lang="en">Project type</span></span>
+        <select id="f-type" name="type">
+          <option value="brand" data-ar="هوية بصرية" data-en="Brand identity">هوية بصرية</option>
+          <option value="web" data-ar="موقع إلكتروني" data-en="Website">موقع إلكتروني</option>
+          <option value="both" data-ar="هوية وموقع" data-en="Identity and website">هوية وموقع</option>
+          <option value="content" data-ar="محتوى وتسويق" data-en="Content and marketing">محتوى وتسويق</option>
+        </select>
+      </label>
+      <label class="full"><span><span class="t" lang="ar">رسالتك</span><span class="t" lang="en">Your message</span></span><textarea id="f-msg" name="message" required></textarea></label>
+      <p class="msg" id="msg" role="status"></p>
+      <button class="btn main" type="submit"><span class="t" lang="ar">أرسل الرسالة</span><span class="t" lang="en">Send message</span></button>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="logo" style="font-size:22px">مداد <small>Midad Studio</small></span>
+    <span>© <span id="yr"></span> <span class="t" lang="ar">مداد. جميع الحقوق محفوظة.</span><span class="t" lang="en">Midad. All rights reserved.</span></span>
+  </div>
+</footer>
+
+<script>
+{
+const root=document.documentElement;
+const T={
+  ar:{need:'يرجى تعبئة الاسم والبريد الإلكتروني والرسالة.',mail:'يبدو أن البريد الإلكتروني غير صحيح.',ok:'شكرًا! هذه نسخة تجريبية، لذلك لم تُرسل الرسالة بعد. اربط النموذج ببريدك لاستقبال الرسائل.',namePh:'محمد أحمد',msgPh:'حدّثنا عن مشروعك وموعدك المتوقع',title:'مداد · استوديو تصميم'},
+  en:{need:'Please fill in your name, email and message.',mail:'That email address doesn’t look right.',ok:'Thanks! This is a sample, so the message wasn’t sent. Connect the form to your email to receive messages.',namePh:'Sara Ahmed',msgPh:'Tell us about your project and timing',title:'Midad · Design studio'}
+};
+const works=[
+  {ar:['قهوة سُرى','هوية بصرية لمحمصة قهوة: شعار بالخط الكوفي، وعبوات، ولوحات للمقهى.'],en:['Sura Coffee','Identity for a coffee roastery: a Kufic logo, packaging and café signage.'],tag:{ar:'هوية بصرية',en:'Brand identity'},art:'cup'},
+  {ar:['دار الورّاق','موقع لمكتبة مستقلة يعرض الكتب بالعربية والإنجليزية مع بحث سهل.'],en:['Dar Al-Warraq','A bilingual website for an independent bookshop, with easy search.'],tag:{ar:'موقع إلكتروني',en:'Website'},art:'book'},
+  {ar:['عطور نَدى','تصميم عبوات وكتابة اسم العلامة بخط الرقعة لمجموعة عطور.'],en:['Nada Perfumes','Packaging and Ruqʿah lettering for a perfume collection.'],tag:{ar:'الخط العربي',en:'Typography'},art:'bottle'}
+];
+const arts={
+  cup:'<rect width="400" height="300" fill="#1d358c"/><g fill="none" stroke="#d9b45a" stroke-width="1.2" opacity=".35">'+[0,1,2,3,4,5,6].map(i=>'<circle cx="'+(i*70)+'" cy="40" r="26"/><circle cx="'+(i*70+35)+'" cy="260" r="26"/>').join('')+'</g><ellipse cx="200" cy="232" rx="96" ry="12" fill="#0e1b4d" opacity=".5"/><path d="M128 120h144l-14 100q-4 14-18 14h-80q-14 0-18-14z" fill="#f6f3ea"/><path d="M128 120h144l-3 20H131z" fill="#e5dcc6"/><path d="M272 140q34 0 30 30t-38 26" fill="none" stroke="#f6f3ea" stroke-width="10"/><path d="M180 100q-10-18 4-34M210 100q-10-18 4-34" fill="none" stroke="#d9b45a" stroke-width="4" stroke-linecap="round"/><text x="200" y="196" text-anchor="middle" font-family="Reem Kufi" font-weight="700" font-size="38" fill="#1d358c">سُرى</text>',
+  book:'<rect width="400" height="300" fill="#16296e"/><g>'+[0,1,2,3,4,5,6,7].map(i=>'<rect x="'+(70+i*34)+'" y="'+(96+(i%3)*12)+'" width="28" height="'+(150-(i%3)*12)+'" rx="2" fill="'+['#f6f3ea','#d9b45a','#2a47ad','#f0d78f'][i%4]+'"/><path d="M'+(76+i*34)+' '+(120+(i%3)*12)+'h16" stroke="#0e1b4d" stroke-width="2" opacity=".5"/>').join('')+'</g><rect x="56" y="246" width="288" height="10" rx="2" fill="#d9b45a"/><text x="200" y="74" text-anchor="middle" font-family="Aref Ruqaa" font-weight="700" font-size="36" fill="#f6f3ea">الورّاق</text>',
+  bottle:'<rect width="400" height="300" fill="#1d358c"/><circle cx="200" cy="160" r="118" fill="#2a47ad" opacity=".55"/><ellipse cx="200" cy="262" rx="70" ry="9" fill="#0e1b4d" opacity=".5"/><rect x="186" y="58" width="28" height="30" rx="3" fill="#d9b45a"/><rect x="192" y="84" width="16" height="16" fill="#b98b45"/><path d="M146 120q0-22 22-22h64q22 0 22 22v120q0 18-18 18h-72q-18 0-18-18z" fill="#f6f3ea" opacity=".95"/><path d="M160 112h20v140h-20z" fill="#fff" opacity=".5"/><text x="200" y="196" text-anchor="middle" font-family="Aref Ruqaa" font-weight="700" font-size="44" fill="#1d358c">ندى</text>'
+};
+const cards=document.getElementById('cards');
+cards.innerHTML=works.map(w=>'<article class="card"><div class="art"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+arts[w.art]+'</svg></div><div class="txt"><h3><span class="t" lang="ar">'+w.ar[0]+'</span><span class="t" lang="en">'+w.en[0]+'</span></h3><p><span class="t" lang="ar">'+w.ar[1]+'</span><span class="t" lang="en">'+w.en[1]+'</span></p><span class="tag"><span class="t" lang="ar">'+w.tag.ar+'</span><span class="t" lang="en">'+w.tag.en+'</span></span></div></article>').join('');
+
+const frieze=document.getElementById('frieze');
+let f='';
+for(let x=20;x<1240;x+=44){f+='<use href="#star" x="'+x+'" y="30"/><use href="#star" x="'+x+'" y="410"/>';}
+frieze.innerHTML=f;
+
+function setLang(l){
+  root.lang=l;root.dir=l==='ar'?'rtl':'ltr';
+  document.title=T[l].title;
+  document.getElementById('f-name').placeholder=T[l].namePh;
+  document.getElementById('f-msg').placeholder=T[l].msgPh;
+  for(const o of document.querySelectorAll('option[data-ar]'))o.textContent=o.dataset[l];
+  const m=document.getElementById('msg');if(m.dataset.k)m.textContent=T[l][m.dataset.k];
+  try{localStorage.setItem('midad-lang',l)}catch(e){}
+}
+let saved=null;try{saved=localStorage.getItem('midad-lang')}catch(e){}
+setLang(saved==='en'?'en':'ar');
+document.getElementById('lang').addEventListener('click',()=>setLang(root.lang==='ar'?'en':'ar'));
+
+const form=document.getElementById('form'),msg=document.getElementById('msg');
+form.addEventListener('submit',e=>{
+  e.preventDefault();
+  const el=form.elements,n=el.name.value.trim(),em=el.email.value.trim(),tx=el.message.value.trim();
+  let k='ok';
+  if(!n||!em||!tx)k='need';else if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em))k='mail';
+  msg.dataset.k=k;msg.textContent=T[root.lang][k];
+  msg.className='msg on'+(k==='ok'?'':' err');
+  if(k==='ok')form.reset();
+});
+document.getElementById('yr').textContent=new Date().getFullYear();
+}
+</script>
+</body>
+</html>
