@@ -67,16 +67,16 @@ These are brands the user admires. Learn the principles behind them; never copy 
 - Obsessive finish: pixel-perfect alignment, smooth, purposeful motion, and every state and edge considered.
 - Interfaces that defer to content: clear hierarchy, familiar controls, depth used only to explain what's on top.
 
-**Strix (ASUS ROG Strix)**
-- Built for performance and intensity: the design should feel fast, powerful and a little dangerous, never cosy.
-- Dark-first: near-black surfaces with deep greys, so light and colour read as energy. One vivid accent (a single hot colour or a controlled glow) marks what matters.
-- Angular, technical geometry: sharp cuts, chamfered corners, diagonal lines and precise detailing that suggest engineered hardware.
-- Bold, condensed or wide display type, often uppercase, for headlines; a clean, legible sans for specs and body.
-- The hardware as hero, shot dramatically: low-key lighting, rim light, reflections and close-ups of the details.
-- Specs up front: real numbers (speeds, temperatures, frame rates) laid out clearly, because the audience compares and cares.
-- Lighting and motion with purpose: glows, gradients and animation highlight a feature or a state, never fill space. Keep it controlled so it reads as premium, not gaudy.
+**Strix (the open-source AI security agent)**
+- Built for developers and security teams: the design feels like a serious technical tool, credible and precise, never hype.
+- Dark-first, terminal-inspired surfaces: near-black backgrounds, crisp light text, and one sharp accent colour that marks status and action.
+- Monospace type for code, commands and findings, paired with a clean sans for headlines and prose.
+- Show the real thing working: the agent running, real output, real findings with severity and proof, not abstract illustrations.
+- Plain, direct copy that says exactly what it does and how. Concrete claims backed by evidence; no fear-mongering.
+- Get-started paths up front: a one-line install, a copyable command, open source and docs one click away.
+- Information-dense but orderly: clear hierarchy, tight alignment, status colours used consistently (critical, warning, passed).
 
-**Choosing between them.** Figma's principles suit tools for professionals and makers: restraint, precision, the product as hero. Canva's suit products for everyone: warmth, examples, guidance. Apple's suit anything that should feel premium and considered: focus, space and finish. Strix's suit gaming, performance and enthusiast products: dark, angular and intense, with specs up front. Use whichever fits the audience, or combine them: Apple's focus and finish, Figma's clarity, Canva's warmth and examples, and Strix's energy where the product calls for it.
+**Choosing between them.** Figma's principles suit tools for professionals and makers: restraint, precision, the product as hero. Canva's suit products for everyone: warmth, examples, guidance. Apple's suit anything that should feel premium and considered: focus, space and finish. Strix's suit developer and security tools: dark, technical and evidence-led, with the real output shown. Use whichever fits the audience, or combine them: Apple's focus and finish, Figma's clarity, Canva's warmth and examples, and Strix's technical credibility for developer tools.
 
 When a brief has no stated style, lean toward these principles.
 
