@@ -67,7 +67,16 @@ These are brands the user admires. Learn the principles behind them; never copy 
 - Obsessive finish: pixel-perfect alignment, smooth, purposeful motion, and every state and edge considered.
 - Interfaces that defer to content: clear hierarchy, familiar controls, depth used only to explain what's on top.
 
-**Choosing between them.** Figma's principles suit tools for professionals and makers: restraint, precision, the product as hero. Canva's suit products for everyone: warmth, examples, guidance. Apple's suit anything that should feel premium and considered: focus, space and finish. Use whichever fits the audience, or combine them: Apple's focus and finish, Figma's clarity, and Canva's warmth and examples.
+**Strix (ASUS ROG Strix)**
+- Built for performance and intensity: the design should feel fast, powerful and a little dangerous, never cosy.
+- Dark-first: near-black surfaces with deep greys, so light and colour read as energy. One vivid accent (a single hot colour or a controlled glow) marks what matters.
+- Angular, technical geometry: sharp cuts, chamfered corners, diagonal lines and precise detailing that suggest engineered hardware.
+- Bold, condensed or wide display type, often uppercase, for headlines; a clean, legible sans for specs and body.
+- The hardware as hero, shot dramatically: low-key lighting, rim light, reflections and close-ups of the details.
+- Specs up front: real numbers (speeds, temperatures, frame rates) laid out clearly, because the audience compares and cares.
+- Lighting and motion with purpose: glows, gradients and animation highlight a feature or a state, never fill space. Keep it controlled so it reads as premium, not gaudy.
+
+**Choosing between them.** Figma's principles suit tools for professionals and makers: restraint, precision, the product as hero. Canva's suit products for everyone: warmth, examples, guidance. Apple's suit anything that should feel premium and considered: focus, space and finish. Strix's suit gaming, performance and enthusiast products: dark, angular and intense, with specs up front. Use whichever fits the audience, or combine them: Apple's focus and finish, Figma's clarity, Canva's warmth and examples, and Strix's energy where the product calls for it.
 
 When a brief has no stated style, lean toward these principles.
 
