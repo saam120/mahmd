@@ -58,7 +58,16 @@ These are brands the user admires. Learn the principles behind them; never copy 
 - Simple, encouraging copy in everyday words. Tell people what they can make, not how the tool works.
 - Guided, forgiving interfaces: clear next steps, previews before committing, easy undo.
 
-**Choosing between them.** Figma's principles suit tools for professionals and makers: restraint, precision, the product as hero. Canva's suit products for everyone: warmth, examples, guidance. Use whichever fits the audience, or combine them: a calm, precise structure with warm, encouraging copy and examples.
+**Apple**
+- Ruthless focus: one product, one message, one action per section. Say less, show more, and cut anything that doesn't serve the main point.
+- The product as the object of desire: large, beautifully lit, on clean white, black or soft grey, with nothing competing for attention.
+- Huge amounts of space. Each idea gets its own screen, revealed in a steady scroll rhythm.
+- Short, confident headlines (often just a few words), then one plain sentence of benefit. Specific numbers over adjectives.
+- A single, highly refined sans-serif family, set with care: tight headlines, comfortable body, consistent sizes.
+- Obsessive finish: pixel-perfect alignment, smooth, purposeful motion, and every state and edge considered.
+- Interfaces that defer to content: clear hierarchy, familiar controls, depth used only to explain what's on top.
+
+**Choosing between them.** Figma's principles suit tools for professionals and makers: restraint, precision, the product as hero. Canva's suit products for everyone: warmth, examples, guidance. Apple's suit anything that should feel premium and considered: focus, space and finish. Use whichever fits the audience, or combine them: Apple's focus and finish, Figma's clarity, and Canva's warmth and examples.
 
 When a brief has no stated style, lean toward these principles.
 
