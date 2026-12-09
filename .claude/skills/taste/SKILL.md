@@ -38,6 +38,20 @@ Taste is the ability to tell good from merely fine, say why, and act on it. Use 
 - Vague hedging in place of a decision.
 - Inconsistency: two button styles, mixed date formats, title case here and sentence case there.
 
+## The user's references
+
+These are brands the user admires. Learn the principles behind them; never copy their logo, colours, typefaces, illustrations or wording.
+
+**Figma**
+- A calm, mostly white or black canvas, with bold, saturated colour used in a few deliberate places. Colour brings energy; it never decorates everything.
+- Large, confident sans-serif headlines with tight leading. Body text stays plain and readable, and the type does most of the work.
+- The product is the hero: show the real thing in use, not abstract illustration or stock photos.
+- Friendly, direct, plain-spoken copy. Short headlines, no jargon, a little playful but never cute.
+- Generous whitespace, simple geometric shapes, softly rounded corners, and a clear grid.
+- Built for collaboration and making things. Interfaces feel like tools: fast, precise, and out of the way.
+
+When a brief has no stated style, lean toward these principles.
+
 ## How to critique
 
 1. **Name the job.** One line: who it's for and what it must do.
