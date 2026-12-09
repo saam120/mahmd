@@ -50,6 +50,16 @@ These are brands the user admires. Learn the principles behind them; never copy 
 - Generous whitespace, simple geometric shapes, softly rounded corners, and a clear grid.
 - Built for collaboration and making things. Interfaces feel like tools: fast, precise, and out of the way.
 
+**Canva**
+- Approachable first: anyone should feel they can make something good. Nothing looks intimidating or expert-only.
+- Start from an example, not a blank page. Show finished, real-looking outcomes the reader can picture as their own.
+- Warm, bright, optimistic colour and lots of imagery of real people and real uses. Cheerful without being childish.
+- Rounded, friendly type and shapes; soft corners; big, obvious buttons.
+- Simple, encouraging copy in everyday words. Tell people what they can make, not how the tool works.
+- Guided, forgiving interfaces: clear next steps, previews before committing, easy undo.
+
+**Choosing between them.** Figma's principles suit tools for professionals and makers: restraint, precision, the product as hero. Canva's suit products for everyone: warmth, examples, guidance. Use whichever fits the audience, or combine them: a calm, precise structure with warm, encouraging copy and examples.
+
 When a brief has no stated style, lean toward these principles.
 
 ## How to critique
