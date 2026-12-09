@@ -24,3 +24,13 @@ license in its own `LICENSE.txt`; third-party notices are in
 `THIRD_PARTY_NOTICES-anthropic-skills.md`.
 
 To update, copy `skills/*` from a newer checkout of the upstream repo.
+
+## UI/UX Pro Max skills
+
+`.claude/skills/` also holds the skills from
+[nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill)
+(commit `9ea32ac`, MIT license: see `LICENSE-ui-ux-pro-max`; `ui-styling` carries
+its own Apache 2.0 `LICENSE.txt`): ui-ux-pro-max, banner-design, brand, design,
+design-system, slides and ui-styling. Their scripts run with Python 3.
+
+To update, copy `.claude/skills/*` from a newer checkout of the upstream repo.
