@@ -70,7 +70,23 @@ When a brief has no stated style, lean toward these principles.
 4. **Fix, ranked.** The highest-impact changes first, each with the concrete change (values, wording, what to remove). Stop at the changes that matter; five strong points beat fifteen weak ones.
 5. **Verdict.** One sentence: ship it, ship after the top fix, or rethink.
 
-When you can see the work (a screenshot, a URL you can render, a file), look at it before judging. For a web page, render it at desktop and phone width (Playwright is available) rather than judging from code alone.
+## Look before judging
+
+Never judge a web page, HTML file or UI from its code alone. Render it and look.
+
+1. Screenshot it at desktop and phone width with Playwright (pre-installed: `require('playwright')` works, and `chromium.launch()` needs no options):
+
+   ```bash
+   node .claude/skills/taste/scripts/screenshot.js <url-or-html-file> <out-dir>
+   ```
+
+   Write the screenshots to the scratchpad unless the user wants to keep them. The script saves the first screen and the full page at 1440px and 390px wide, and warns when the page scrolls sideways or has no mobile viewport tag. Treat either warning as a top fix.
+2. Open every screenshot with the Read tool and look at it before writing a word of critique. Check the first screen first: it is what people judge.
+3. Check what a screenshot of the default state misses when it matters: hover and focus states, an empty or error state, a menu opened on phone. Drive these with Playwright (`page.hover`, `page.click`, `page.fill`) and screenshot again.
+4. Refer to what you saw ("on phone, the headline wraps to five lines and pushes the button below the fold"), not to the code.
+5. Send the user the screenshots that back up your top fixes, and after making changes, screenshot again to show before and after.
+
+For a screenshot or image the user gives you, look at it directly; no rendering is needed. If a page can't be reached (sign-in, blocked), say so and ask for a screenshot instead of guessing.
 
 ## How to make choices
 
