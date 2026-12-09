@@ -31,3 +31,14 @@ To update, copy `skills/*` from a newer checkout of the upstream repo.
 point of view for judging and improving the quality of any work (design, copy,
 decks, product decisions, code): pick one option, be specific, prefer
 subtraction, and cut templated defaults. Edit it to match your own standards.
+
+## Archify skills
+
+`.claude/skills/archify/` and `.claude/skills/archify-pr/` come from
+[tt-a1i/archify](https://github.com/tt-a1i/archify) (v3.3.5, commit `ab5b2bc`).
+They turn ideas, plans and codebases into interactive HTML diagrams and
+one-page explainers, and walk through pull requests. Apache 2.0: the license,
+`LICENSE-MIT`, `NOTICE` and `THIRD_PARTY_NOTICES.md` are inside each skill folder.
+The CLI needs Node 18 or later.
+
+To update, copy `archify/` and `archify-pr/` from a newer checkout of the upstream repo.
