@@ -24,3 +24,10 @@ license in its own `LICENSE.txt`; third-party notices are in
 `THIRD_PARTY_NOTICES-anthropic-skills.md`.
 
 To update, copy `skills/*` from a newer checkout of the upstream repo.
+
+## Taste skill
+
+`.claude/skills/taste/` is a skill written for this repository. It gives Claude a
+point of view for judging and improving the quality of any work (design, copy,
+decks, product decisions, code): pick one option, be specific, prefer
+subtraction, and cut templated defaults. Edit it to match your own standards.

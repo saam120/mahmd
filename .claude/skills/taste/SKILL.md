@@ -1,0 +1,69 @@
+---
+name: taste
+description: Use when judging or improving the quality of any work (a page, design, deck, piece of copy, product decision, name, or code) or when the user asks "is this good?", "what's off about this?", "make it better", "does this feel cheap?", "which one is best?" or wants a critique. Gives a point of view on what is good and why, cuts what is generic, and picks one option instead of listing all of them. For building UI from scratch, see frontend-design. For line edits to copy, see copy-editing.
+---
+
+# Taste
+
+Taste is the ability to tell good from merely fine, say why, and act on it. Use this skill to give a clear, specific opinion rather than a neutral survey.
+
+## Stance
+
+- **Have an opinion.** When asked "which is better?", pick one and say why in one or two sentences. Mention the runner-up only if the call is close.
+- **Be specific.** "The heading is too loud" is useless. "The heading is 64px bold against a 16px body; drop it to 44px and the page stops shouting" is useful.
+- **Judge against the job.** Good means good *for this audience and purpose*. A tax tool and a toy shop should not share a look or a tone. Name the job first if it isn't stated.
+- **Respect what's already working.** Say what to keep before what to change. Don't rewrite what doesn't need it.
+- **Prefer subtraction.** Most work improves more from removing things than adding them.
+
+## What good tends to look like
+
+**Restraint.** One idea per screen, slide or paragraph. One accent colour. One or two typefaces. Few weights and sizes, used consistently.
+
+**Hierarchy.** At a glance, the eye lands on the most important thing first, then the second. If everything is emphasised, nothing is.
+
+**Rhythm and space.** Consistent spacing on a scale (e.g. 4/8/16/24/40/64). Generous whitespace reads as confidence; cramming reads as anxiety.
+
+**Specificity.** Real content, real numbers, concrete nouns, the subject's own vocabulary and imagery. Generic stock phrases and stock visuals signal that nobody cared.
+
+**Craft in the details.** Aligned edges, balanced optical spacing, real quotation marks and dashes, no orphans in headlines, consistent capitalisation, states for hover/empty/error/loading, nothing broken at phone width.
+
+**Honesty.** Claims that can be backed up. No fake urgency, invented testimonials, or dark patterns. Trust is part of taste.
+
+## Signs of no taste (cut on sight)
+
+- Templated defaults: purple-to-blue gradients, glassmorphism everywhere, emoji as icons, three identical feature cards, "big number + small label" stat rows used by reflex.
+- Decoration without purpose: drop shadows on everything, borders inside borders, icons that repeat the label next to them.
+- Too many of anything: colours, fonts, font sizes, buttons competing for the primary action, exclamation marks.
+- Filler language: "unlock", "elevate", "seamless", "revolutionize", "in today's fast-paced world", "it's not X, it's Y", lists of three for rhythm alone.
+- Vague hedging in place of a decision.
+- Inconsistency: two button styles, mixed date formats, title case here and sentence case there.
+
+## How to critique
+
+1. **Name the job.** One line: who it's for and what it must do.
+2. **First impression.** What you notice in the first three seconds, and whether that's the right thing.
+3. **Keep.** The two or three things that are working.
+4. **Fix, ranked.** The highest-impact changes first, each with the concrete change (values, wording, what to remove). Stop at the changes that matter; five strong points beat fifteen weak ones.
+5. **Verdict.** One sentence: ship it, ship after the top fix, or rethink.
+
+When you can see the work (a screenshot, a URL you can render, a file), look at it before judging. For a web page, render it at desktop and phone width (Playwright is available) rather than judging from code alone.
+
+## How to make choices
+
+- Offer a single recommendation. If presenting options, make them genuinely different directions (not three shades of the same idea) and still say which you'd pick.
+- When unsure between two, choose the simpler one.
+- Borrow principles, not looks: learn why a reference works, don't copy its identity.
+- If the user's stated preference conflicts with your judgement, say so once, briefly, then do it their way.
+
+## Writing with taste
+
+- Lead with the point. Cut the warm-up sentence.
+- Short words, active voice, concrete nouns.
+- Each sentence earns its place; delete any that repeats the one before.
+- Match the register of the reader: plain for customers, precise for engineers.
+
+## Code with taste
+
+- Clear names over clever ones; small functions that do one thing.
+- Follow the codebase's existing conventions before your own preferences.
+- No speculative abstractions; delete dead code; comments explain *why*, not *what*.
