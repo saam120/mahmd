@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" data-theme="snow">
+<html lang="ar" dir="rtl" data-mood="snow">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>حكاية شتاء</title>
+<meta name="claude:search" content="An Arabic, right-to-left personal photo page about a winter moment: two people sitting in snow in front of a pine forest. It has falling-snow animation, three switchable colour moods (snow, night with aurora glow, warm ember), a photo gallery with a lightbox, and a short story and quote. Also a memory page, photo story or winter keepsake site.">
 <meta name="description" content="لحظة دافئة وسط الثلج، محفوظة في صفحة واحدة.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,21 +18,21 @@
     --font-body:"IBM Plex Sans Arabic",system-ui,sans-serif;
   }
   /* ثلاث ثيمات: ثلج (نهار)، ليل (شفق قطبي)، دفء (غروب) */
-  [data-theme="snow"]{
+  [data-mood="snow"]{
     --bg:#eef2f5;--bg-2:#e2e9ef;--ink:#1d2a33;--muted:#5d6d78;
     --accent:#2f6f8f;--accent-soft:rgba(47,111,143,.12);
     --card:#ffffff;--line:rgba(29,42,51,.10);
     --glow-a:rgba(180,210,230,.55);--glow-b:rgba(255,255,255,.9);
     --flake:255,255,255;--shadow:0 30px 60px -30px rgba(29,42,51,.35);
   }
-  [data-theme="night"]{
+  [data-mood="night"]{
     --bg:#0b1220;--bg-2:#111a2e;--ink:#e9eef6;--muted:#93a1b8;
     --accent:#7fe0c3;--accent-soft:rgba(127,224,195,.12);
     --card:#141f36;--line:rgba(233,238,246,.10);
     --glow-a:rgba(80,220,180,.28);--glow-b:rgba(120,90,230,.25);
     --flake:220,235,255;--shadow:0 30px 60px -30px rgba(0,0,0,.8);
   }
-  [data-theme="ember"]{
+  [data-mood="ember"]{
     --bg:#f6eee6;--bg-2:#efe2d5;--ink:#2e1f17;--muted:#7a6252;
     --accent:#c0572b;--accent-soft:rgba(192,87,43,.12);
     --card:#fffaf5;--line:rgba(46,31,23,.10);
@@ -298,12 +299,12 @@
   // الثيمات
   const buttons = document.querySelectorAll('.themes button');
   const setTheme = t => {
-    root.dataset.theme = t;
+    root.dataset.mood = t;
     buttons.forEach(b => b.setAttribute('aria-pressed', b.dataset.set === t));
-    try { localStorage.setItem('theme', t); } catch (e) {}
+    try { localStorage.setItem('mood', t); } catch (e) {}
   };
   buttons.forEach(b => b.addEventListener('click', () => setTheme(b.dataset.set)));
-  try { const saved = localStorage.getItem('theme'); if (saved) setTheme(saved); } catch (e) {}
+  try { const saved = localStorage.getItem('mood'); if (saved) setTheme(saved); } catch (e) {}
 
   // الشريط عند التمرير
   const header = document.querySelector('header');
@@ -355,7 +356,7 @@
   const draw = () => {
     ctx.clearRect(0, 0, w, h);
     const rgb = getComputedStyle(root).getPropertyValue('--flake').trim();
-    const light = root.dataset.theme !== 'night';
+    const light = root.dataset.mood !== 'night';
     for (const f of flakes) {
       f.d += .01; f.y += f.s * (f.r * .6); f.x += Math.sin(f.d) * .4 + wind * f.r * .3;
       if (f.y > h + 5) { f.y = -5; f.x = Math.random() * w; }
