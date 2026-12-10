@@ -42,3 +42,16 @@ one-page explainers, and walk through pull requests. Apache 2.0: the license,
 The CLI needs Node 18 or later.
 
 To update, copy `archify/` and `archify-pr/` from a newer checkout of the upstream repo.
+
+## Unslop skill
+
+`.claude/skills/unslop/` comes from
+[heydamir/unslop](https://github.com/heydamir/unslop) (commit `8091f22`) by
+Damir Sokolovsky ([@heydamir](https://x.com/heydamir)). It audits vibecoded,
+AI-looking UI for the usual tells (purple gradients, glows, emoji labels,
+uneven spacing, hype copy), sets a direction from the product, then fixes the
+screen in nine passes. CC BY 4.0: keep the credit; the license is in
+`LICENSE` inside the skill folder. The optional snapshot and story-video
+scripts need Playwright, and the video also needs ffmpeg.
+
+To update, copy `skills/unslop/` from a newer checkout of the upstream repo.
