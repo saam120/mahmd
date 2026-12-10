@@ -1,7 +1,41 @@
 # CLAUDE.md
 
+## What this repo is
+
+A personal toolkit, not an app. There is no build, no package manager and no test suite.
+
+- `.claude/skills/`: 76 skills that Claude Code loads in any session opened here, including cloud sessions, where `/plugin` isn't available. Most are vendored from upstream repos; `README.md` lists each source, its pinned commit and its license.
+- `tools/`: integration guides the marketing skills link to (`REGISTRY.md` is the index, `SETUP.md` the setup guide, `integrations/` and `clis/` one file per tool). Vendored; don't edit.
+- `site/`: a single-page personal photo site (see below).
+- `.mcp.json`: MCP servers for every session. Currently only Context7 (library docs), over HTTP with no API key.
+
 ## Pushing changes
 
 - Changes to the taste skill (`.claude/skills/taste/`) are pre-approved for `master`: commit them, push them to `master` without asking, and tell the user once it's done. If the session also has a working branch, push there too so the two stay in step.
 - If `master` has moved on, merge it in first (no force-push or rebase onto `master`).
 - Everything else still follows the normal rules: work on the session's branch and ask before pushing to `master`.
+
+## Vendored skills
+
+- Don't edit vendored skills in place; changes are lost on the next update. To update one, copy the folder from a newer upstream checkout and update the commit in `README.md`.
+- Keep each skill's license and notice files, and the credit for unslop (CC BY 4.0).
+- When adding a skill, add a `README.md` section with its source, pinned commit, license and how to update it.
+
+## Taste skill
+
+`.claude/skills/taste/` is the one skill written for this repo, and the user's own standards: the "user's references" section in `SKILL.md` lists what they admire (Figma, Canva, Apple and Strix, the open-source AI security agent) and when each fits. Add new references there when the user names one.
+
+To judge any page, render it first: `node .claude/skills/taste/scripts/screenshot.js <url-or-file> <out-dir>` saves desktop (1440px) and phone (390px) screenshots. Write them to the scratchpad unless asked to keep them.
+
+## The site (`site/`)
+
+- `site/index.html` is a self-contained Arabic, right-to-left page ("حكاية شتاء", a winter story): inline CSS and one inline script, Google Fonts (Noto Kufi Arabic for the hero headline only, IBM Plex Sans Arabic for everything else).
+- Three colour moods set by `data-mood` on `<html>`: `snow`, `night` and `ember`. Each mood defines the same CSS variables; add new colours as variables in all three.
+- It has already been through an unslop pass. Keep it quiet: no glow blobs, gradients or looping motion; snow only in the hero; spacing on a 4px scale; captions always visible; use logical properties (`inline-start`, not `left`) so RTL holds.
+- `site/images/` are the user's personal photos of real people. Don't replace them with stock or generated images, and don't publish the page anywhere without asking.
+
+## Cloud sessions
+
+- Sessions run in a temporary container: anything not committed and pushed is lost.
+- `/plugin` isn't available. Add skills to `.claude/skills/` and MCP servers to `.mcp.json` instead.
+- Tools that keep memory on the local machine (such as claude-mem) don't work here; keep durable project notes in this file.
