@@ -4,221 +4,194 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>حكاية شتاء</title>
-<meta name="claude:search" content="An Arabic, right-to-left personal photo page about a winter moment: two people sitting in snow in front of a pine forest. It has falling-snow animation, three switchable colour moods (snow, night with aurora glow, warm ember), a photo gallery with a lightbox, and a short story and quote. Also a memory page, photo story or winter keepsake site.">
-<meta name="description" content="لحظة دافئة وسط الثلج، محفوظة في صفحة واحدة.">
+<meta name="claude:search" content="An Arabic, right-to-left personal photo page about a winter moment: two people sitting in snow in front of a pine forest. It has light falling snow in the hero, three switchable colour moods (snow, night, warm ember), a photo gallery with a lightbox, and a short story and quote. Also a memory page, photo story or winter keepsake site.">
+<meta name="description" content="لحظة دافئة وسط الثلج، محفوظة في صفحة واحدة">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@500&family=IBM+Plex+Sans+Arabic:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root{
-    --space-1:8px;--space-2:16px;--space-3:24px;--space-4:40px;--space-5:64px;--space-6:112px;
-    --radius:22px;
-    --ease:cubic-bezier(.2,.7,.2,1);
-    --font-head:"Reem Kufi","IBM Plex Sans Arabic",system-ui,sans-serif;
+    --ease:cubic-bezier(.22,1,.36,1);
+    --font-display:"Noto Kufi Arabic","IBM Plex Sans Arabic",system-ui,sans-serif;
     --font-body:"IBM Plex Sans Arabic",system-ui,sans-serif;
+    --page:clamp(20px,6vw,96px);
   }
-  /* ثلاث ثيمات: ثلج (نهار)، ليل (شفق قطبي)، دفء (غروب) */
+  /* ثلاثة أمزجة: ثلج، ليل، دفء. الأسطح محايدة واللون في الصور */
   [data-mood="snow"]{
-    --bg:#eef2f5;--bg-2:#e2e9ef;--ink:#1d2a33;--muted:#5d6d78;
-    --accent:#2f6f8f;--accent-soft:rgba(47,111,143,.12);
-    --card:#ffffff;--line:rgba(29,42,51,.10);
-    --glow-a:rgba(180,210,230,.55);--glow-b:rgba(255,255,255,.9);
-    --flake:255,255,255;--shadow:0 30px 60px -30px rgba(29,42,51,.35);
+    --bg:#f3f6f8;--surface:#ffffff;--raised:#e8edf1;
+    --ink:#16212a;--ink-2:#4a5864;--muted:#66737e;
+    --accent:#2a6584;--line:rgba(22,33,42,.09);
+    --shadow:0 8px 24px rgba(22,33,42,.07);--flake:255,255,255;--flake-o:.9;
   }
   [data-mood="night"]{
-    --bg:#0b1220;--bg-2:#111a2e;--ink:#e9eef6;--muted:#93a1b8;
-    --accent:#7fe0c3;--accent-soft:rgba(127,224,195,.12);
-    --card:#141f36;--line:rgba(233,238,246,.10);
-    --glow-a:rgba(80,220,180,.28);--glow-b:rgba(120,90,230,.25);
-    --flake:220,235,255;--shadow:0 30px 60px -30px rgba(0,0,0,.8);
+    --bg:#0b0d14;--surface:#11141c;--raised:#1a1e28;
+    --ink:#eef0f5;--ink-2:#a3a9b8;--muted:#8a91a3;
+    --accent:#8fd6c2;--line:rgba(238,240,245,.09);
+    --shadow:0 8px 24px rgba(0,0,0,.4);--flake:220,228,240;--flake-o:.7;
   }
   [data-mood="ember"]{
-    --bg:#f6eee6;--bg-2:#efe2d5;--ink:#2e1f17;--muted:#7a6252;
-    --accent:#c0572b;--accent-soft:rgba(192,87,43,.12);
-    --card:#fffaf5;--line:rgba(46,31,23,.10);
-    --glow-a:rgba(240,160,110,.40);--glow-b:rgba(255,220,180,.6);
-    --flake:255,240,225;--shadow:0 30px 60px -30px rgba(80,40,20,.4);
+    --bg:#f7f2ec;--surface:#fdfaf6;--raised:#efe7dd;
+    --ink:#241a14;--ink-2:#5e4f44;--muted:#78685b;
+    --accent:#a9491f;--line:rgba(36,26,20,.09);
+    --shadow:0 8px 24px rgba(60,34,18,.08);--flake:255,250,244;--flake-o:.9;
   }
 
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
   body{
-    font-family:var(--font-body);font-size:18px;line-height:1.8;
+    font-family:var(--font-body);font-size:17px;line-height:1.8;
     background:var(--bg);color:var(--ink);
-    transition:background-color .9s var(--ease),color .9s var(--ease);
+    transition:background-color .4s var(--ease),color .4s var(--ease);
     overflow-x:hidden;-webkit-font-smoothing:antialiased;
   }
   img{display:block;max-width:100%}
   a{color:inherit}
-
-  /* خلفية متحركة */
-  .sky{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none}
-  .sky::before,.sky::after{
-    content:"";position:absolute;width:70vmax;height:70vmax;border-radius:50%;
-    filter:blur(80px);opacity:.9;transition:background .9s var(--ease);
-  }
-  .sky::before{background:var(--glow-a);top:-25vmax;right:-15vmax;animation:drift 22s ease-in-out infinite alternate}
-  .sky::after{background:var(--glow-b);bottom:-30vmax;left:-20vmax;animation:drift 28s ease-in-out infinite alternate-reverse}
-  @keyframes drift{to{transform:translate(-8vmax,6vmax) scale(1.15)}}
-  #snow{position:fixed;inset:0;z-index:-1;pointer-events:none}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
 
   /* الشريط العلوي */
   header{
-    position:fixed;top:0;inset-inline:0;z-index:20;
-    display:flex;align-items:center;justify-content:space-between;
-    padding:var(--space-2) clamp(20px,5vw,64px);
-    transition:background .4s,backdrop-filter .4s;
+    position:fixed;top:0;inset-inline:0;z-index:20;height:64px;
+    display:flex;align-items:center;justify-content:space-between;gap:24px;
+    padding-inline:var(--page);
+    border-bottom:1px solid transparent;
+    transition:background-color .2s var(--ease),border-color .2s var(--ease);
   }
-  header.scrolled{background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-  .logo{font-family:var(--font-head);font-weight:700;font-size:22px;text-decoration:none;letter-spacing:0}
-  .logo span{color:var(--accent)}
-  nav{display:flex;gap:var(--space-3);font-size:15px}
-  nav a{text-decoration:none;color:var(--muted);transition:color .2s}
+  header.scrolled{background:color-mix(in srgb,var(--bg) 92%,transparent);border-bottom-color:var(--line)}
+  .logo{font-weight:500;font-size:18px;text-decoration:none}
+  nav{display:flex;gap:24px;font-size:15px}
+  nav a{text-decoration:none;color:var(--ink-2);transition:color .15s var(--ease)}
   nav a:hover{color:var(--ink)}
 
-  .themes{display:flex;gap:6px;padding:5px;border-radius:999px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow)}
+  .themes{display:flex;gap:4px;padding:4px;border-radius:12px;background:var(--surface);border:1px solid var(--line)}
   .themes button{
-    font:inherit;font-size:14px;border:0;cursor:pointer;color:var(--muted);background:transparent;
-    padding:6px 14px;border-radius:999px;display:flex;align-items:center;gap:8px;transition:background .3s,color .3s;
+    font:inherit;font-size:14px;line-height:1;height:32px;padding-inline:12px;border:0;border-radius:8px;cursor:pointer;
+    color:var(--ink-2);background:transparent;display:flex;align-items:center;gap:8px;
+    transition:background-color .15s var(--ease),color .15s var(--ease);
   }
-  .themes button i{width:10px;height:10px;border-radius:50%;display:block}
+  .themes button:hover{color:var(--ink)}
+  .themes button i{width:8px;height:8px;border-radius:50%;display:block}
   .themes button[data-set="snow"] i{background:#9cc3d8}
-  .themes button[data-set="night"] i{background:#2d4a6e;box-shadow:inset -3px -2px 0 #7fe0c3}
-  .themes button[data-set="ember"] i{background:#e07a45}
-  .themes button[aria-pressed="true"]{background:var(--accent-soft);color:var(--ink)}
-  .themes button:focus-visible,.btn:focus-visible,.shot:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  .themes button[data-set="night"] i{background:#3a4d6b}
+  .themes button[data-set="ember"] i{background:#d07444}
+  .themes button[aria-pressed="true"]{background:var(--raised);color:var(--ink)}
 
   /* البطل */
+  .hero-wrap{position:relative}
+  #snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
   .hero{
-    min-height:100svh;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;
-    gap:clamp(32px,6vw,96px);padding:120px clamp(20px,6vw,96px) var(--space-5);max-width:1360px;margin:0 auto;
+    position:relative;min-height:100svh;max-width:1280px;margin:0 auto;
+    display:grid;grid-template-columns:1fr minmax(0,440px);align-items:center;gap:clamp(40px,6vw,96px);
+    padding:112px var(--page) 64px;
   }
-  .eyebrow{font-size:14px;color:var(--accent);letter-spacing:0;margin-bottom:var(--space-2);display:flex;align-items:center;gap:10px}
-  .eyebrow::before{content:"";width:28px;height:1px;background:currentColor}
-  h1{font-family:var(--font-head);font-weight:700;font-size:clamp(48px,7.2vw,104px);line-height:1.08;margin-bottom:var(--space-3)}
-  h1 em{font-style:normal;color:var(--accent);transition:color .9s}
-  .lede{font-size:clamp(18px,1.6vw,21px);color:var(--muted);max-width:30ch;margin-bottom:var(--space-4)}
+  .eyebrow{font-size:15px;color:var(--muted);margin-bottom:16px}
+  h1{font-family:var(--font-display);font-weight:500;font-size:clamp(48px,6.4vw,88px);line-height:1.3;margin-bottom:24px}
+  h1 em{font-style:normal;color:var(--accent);transition:color .4s var(--ease)}
+  .lede{font-size:19px;line-height:1.7;color:var(--ink-2);max-width:32ch;margin-bottom:40px}
   .btn{
-    display:inline-flex;align-items:center;gap:12px;text-decoration:none;font-weight:500;
-    background:var(--ink);color:var(--bg);padding:14px 28px;border-radius:999px;transition:transform .3s var(--ease),background .9s,color .9s;
+    display:inline-flex;align-items:center;gap:8px;height:48px;padding-inline:20px;border-radius:10px;
+    text-decoration:none;font-weight:500;font-size:16px;background:var(--ink);color:var(--bg);
+    transition:background-color .15s var(--ease),transform .15s var(--ease);
   }
-  .btn:hover{transform:translateY(-2px)}
-  .btn svg{transition:transform .3s var(--ease)}
-  .btn:hover svg{transform:translateY(3px)}
+  .btn:hover{background:color-mix(in srgb,var(--ink) 86%,var(--bg))}
+  .btn:active{transform:scale(.98)}
 
-  .frame{position:relative;justify-self:center;width:min(100%,480px);perspective:1200px}
-  .frame .photo{
-    border-radius:calc(var(--radius) + 8px);overflow:hidden;box-shadow:var(--shadow);
-    aspect-ratio:864/1100;transform-style:preserve-3d;transition:transform .6s var(--ease);
-    border:8px solid var(--card);
-  }
-  .frame .photo img{width:100%;height:100%;object-fit:cover;object-position:50% 0;animation:kenburns 24s ease-in-out infinite alternate}
-  @keyframes kenburns{from{transform:scale(1.02)}to{transform:scale(1.12) translate(-2%,1%)}}
-  .tag{
-    position:absolute;bottom:28px;right:-28px;background:var(--card);border:1px solid var(--line);
-    padding:12px 18px;border-radius:16px;box-shadow:var(--shadow);font-size:15px;line-height:1.5;
-    animation:bob 6s ease-in-out infinite;
-  }
-  .tag b{display:block;font-family:var(--font-head);font-size:17px}
-  .tag small{color:var(--muted)}
-  @keyframes bob{50%{transform:translateY(-10px)}}
+  .photo{margin:0}
+  .photo .frame{border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);background:var(--raised);aspect-ratio:864/1100}
+  .photo img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
+  .caption{font-size:14px;color:var(--muted);margin-top:12px;line-height:1.6}
+
+  /* دخول واحد قصير للبطل فقط */
+  .enter{animation:rise .5s var(--ease) both}
+  .enter:nth-child(2){animation-delay:.05s}.enter:nth-child(3){animation-delay:.1s}.enter:nth-child(4){animation-delay:.15s}
+  .photo.enter{animation-delay:.1s}
+  @keyframes rise{from{opacity:0;transform:translateY(8px)}}
 
   /* أقسام */
-  section{padding:var(--space-6) clamp(20px,6vw,96px);max-width:1360px;margin:0 auto}
-  h2{font-family:var(--font-head);font-weight:700;font-size:clamp(34px,4.4vw,60px);line-height:1.15;margin-bottom:var(--space-3)}
+  section{padding:64px var(--page);max-width:1280px;margin:0 auto}
+  h2{font-weight:500;font-size:clamp(28px,3vw,40px);line-height:1.4;margin-bottom:16px}
   .story{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px);align-items:start}
-  .story p{color:var(--muted);margin-bottom:var(--space-2);max-width:46ch}
-  .story p:first-of-type{color:var(--ink);font-size:21px}
-  .facts{display:grid;gap:var(--space-2);margin-top:var(--space-3)}
-  .fact{display:flex;gap:var(--space-2);align-items:baseline;padding-bottom:var(--space-2);border-bottom:1px solid var(--line)}
-  .fact b{font-family:var(--font-head);color:var(--accent);min-width:7ch;font-size:18px;transition:color .9s}
-  .fact span{color:var(--muted)}
+  .story p{color:var(--ink-2);margin-bottom:16px;max-width:46ch}
+  .story p:first-of-type{color:var(--ink);font-size:19px;line-height:1.75}
+  .facts{margin-top:32px;border-top:1px solid var(--line);max-width:46ch}
+  .fact{display:grid;grid-template-columns:96px 1fr;gap:16px;padding-block:12px;border-bottom:1px solid var(--line)}
+  .fact b{font-weight:500}
+  .fact span{color:var(--ink-2)}
 
   /* المعرض */
-  .gallery-head{display:flex;justify-content:space-between;align-items:end;gap:var(--space-3);margin-bottom:var(--space-4);flex-wrap:wrap}
-  .gallery-head p{color:var(--muted);max-width:36ch}
-  .grid{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:120px;gap:var(--space-2)}
-  .shot{
-    position:relative;overflow:hidden;border-radius:var(--radius);cursor:zoom-in;border:0;padding:0;background:var(--bg-2);
-    box-shadow:var(--shadow);
+  .gallery-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:32px;flex-wrap:wrap}
+  .gallery-head p{color:var(--muted);font-size:15px}
+  .row{display:flex;gap:16px}
+  .shot{margin:0;min-width:0}
+  .shot button{
+    display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:zoom-in;
+    background:var(--raised);transition:opacity .15s var(--ease);
   }
-  .shot img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease),filter .6s}
-  .shot:hover img{transform:scale(1.07)}
-  .shot figcaption{
-    position:absolute;inset-inline:0;bottom:0;padding:40px 20px 16px;color:#fff;font-size:15px;text-align:right;
-    background:linear-gradient(to top,rgba(0,0,0,.55),transparent);opacity:0;transform:translateY(8px);transition:.4s var(--ease);
-  }
-  .shot:hover figcaption,.shot:focus-visible figcaption{opacity:1;transform:none}
-  .g1{grid-column:span 5;grid-row:span 4}
-  .g2{grid-column:span 7;grid-row:span 2}
-  .g3{grid-column:span 3;grid-row:span 2}
-  .g4{grid-column:span 4;grid-row:span 2}
+  .shot button:hover{opacity:.92}
+  .shot img{width:100%;height:100%;object-fit:cover}
+  .s-wide{flex:2.4 1 0}.s-wide button{aspect-ratio:864/360}
+  .s-tall{flex:.76 1 0}.s-tall button{aspect-ratio:3/4}
 
   /* الاقتباس */
-  .quote{text-align:center;padding-top:var(--space-5)}
-  .quote blockquote{
-    font-family:var(--font-head);font-weight:500;font-size:clamp(28px,3.6vw,48px);line-height:1.45;max-width:22ch;margin:0 auto var(--space-3);
-  }
-  .quote blockquote span{color:var(--accent);transition:color .9s}
-  .quote cite{font-style:normal;color:var(--muted);font-size:16px}
+  .quote{text-align:center;padding-block:96px}
+  .quote blockquote{font-size:clamp(26px,3vw,36px);line-height:1.6;max-width:24ch;margin:0 auto 16px}
+  .quote blockquote span{color:var(--accent);transition:color .4s var(--ease)}
+  .quote cite{font-style:normal;color:var(--muted);font-size:15px}
 
   footer{
-    max-width:1360px;margin:0 auto;padding:var(--space-4) clamp(20px,6vw,96px) var(--space-5);
-    display:flex;justify-content:space-between;gap:var(--space-2);color:var(--muted);font-size:15px;border-top:1px solid var(--line);flex-wrap:wrap;
+    max-width:1280px;margin:0 auto;padding:32px var(--page) 48px;
+    display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:15px;border-top:1px solid var(--line);
   }
+  footer a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;transition:color .15s var(--ease)}
+  footer a:hover{color:var(--ink)}
 
   /* عارض الصور */
   .lightbox{
     position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:24px;
-    background:rgba(8,12,20,.86);backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .35s;
+    background:rgba(8,10,14,.9);opacity:0;pointer-events:none;transition:opacity .2s var(--ease);
   }
   .lightbox.open{opacity:1;pointer-events:auto}
-  .lightbox img{max-height:86vh;max-width:min(92vw,900px);border-radius:16px;transform:scale(.94);transition:transform .45s var(--ease)}
-  .lightbox.open img{transform:none}
-  .lightbox button{
-    position:absolute;top:20px;left:20px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.3);
-    background:transparent;color:#fff;font-size:22px;cursor:pointer;
+  .lightbox figure{margin:0;display:grid;gap:12px;justify-items:center}
+  .lightbox img{max-height:84vh;max-width:min(92vw,900px);border-radius:12px}
+  .lightbox figcaption{color:rgba(255,255,255,.72);font-size:15px}
+  .lightbox .close{
+    position:absolute;top:16px;inset-inline-end:16px;width:44px;height:44px;border-radius:10px;
+    display:grid;place-items:center;border:1px solid rgba(255,255,255,.2);background:transparent;color:#fff;cursor:pointer;
+    transition:background-color .15s var(--ease);
   }
-
-  /* ظهور عند التمرير */
-  .reveal{opacity:0;transform:translateY(36px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
-  .reveal.in{opacity:1;transform:none}
-  .d1{transition-delay:.12s}.d2{transition-delay:.24s}.d3{transition-delay:.36s}
+  .lightbox .close:hover{background:rgba(255,255,255,.08)}
 
   @media (max-width:900px){
     nav{display:none}
-    .hero{grid-template-columns:1fr;padding-top:104px;gap:var(--space-4);text-align:right}
-    .frame{width:min(100%,400px)}
-    .tag{right:-8px}
+    .hero{grid-template-columns:1fr;min-height:0;padding-top:112px;gap:40px}
+    h1{font-size:44px}
+    .photo{max-width:440px}
     .story{grid-template-columns:1fr}
-    .grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:160px}
-    .g1{grid-column:span 2;grid-row:span 3}
-    .g2{grid-column:span 2;grid-row:span 1}
-    .g3,.g4{grid-column:span 1;grid-row:span 2}
-    section{padding-block:var(--space-5)}
+    .row{flex-wrap:wrap}
+    .s-wide{flex-basis:100%}
+    .s-tall{flex:1 1 0}
+    section{padding-block:48px}
+    .quote{padding-block:64px}
   }
   @media (max-width:520px){
-    .themes button{padding:6px 10px;font-size:13px;gap:6px}
-    .logo{font-size:19px}
+    .themes button{padding-inline:8px;font-size:13px;gap:6px}
+    .logo{font-size:16px}
   }
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation:none!important;transition:none!important}
-    .reveal{opacity:1;transform:none}
+    html{scroll-behavior:auto}
   }
 </style>
 </head>
 <body>
-<div class="sky" aria-hidden="true"></div>
-<canvas id="snow" aria-hidden="true"></canvas>
 
 <header id="top">
-  <a class="logo" href="#">حكاية <span>شتاء</span></a>
+  <a class="logo" href="#">حكاية شتاء</a>
   <nav aria-label="الأقسام">
     <a href="#story">الحكاية</a>
     <a href="#moments">اللحظات</a>
     <a href="#words">كلمة</a>
   </nav>
-  <div class="themes" role="group" aria-label="اختر الثيم">
+  <div class="themes" role="group" aria-label="اختر المزاج">
     <button data-set="snow" aria-pressed="true"><i></i>ثلج</button>
     <button data-set="night" aria-pressed="false"><i></i>ليل</button>
     <button data-set="ember" aria-pressed="false"><i></i>دفء</button>
@@ -226,31 +199,34 @@
 </header>
 
 <main>
-  <div class="hero">
-    <div>
-      <p class="eyebrow reveal">ذكرى من الشتاء</p>
-      <h1 class="reveal d1">دفء<br>في قلب <em>الثلج</em></h1>
-      <p class="lede reveal d2">غابة صامتة، ثلج يتساقط بهدوء، وابتسامتان تكفيان لتدفئة المكان كلّه.</p>
-      <a class="btn reveal d3" href="#story">ابدأ الحكاية
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v12m0 0l-5-5m5 5l5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
-    </div>
-    <div class="frame reveal d2">
-      <div class="photo" id="tilt"><img src="images/winter.jpg" alt="صورة لشخصين يجلسان في الثلج أمام غابة صنوبر مغطاة بالثلج"></div>
-      <div class="tag"><b>لحظة واحدة</b><small>تكفي لتبقى طويلًا</small></div>
+  <div class="hero-wrap">
+    <canvas id="snow" aria-hidden="true"></canvas>
+    <div class="hero">
+      <div>
+        <p class="eyebrow enter">ذكرى من الشتاء</p>
+        <h1 class="enter">دفء<br>في قلب <em>الثلج</em></h1>
+        <p class="lede enter">غابة صامتة، ثلج يتساقط بهدوء، وابتسامتان تكفيان لتدفئة المكان كلّه</p>
+        <a class="btn enter" href="#story">ابدأ الحكاية
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+        </a>
+      </div>
+      <figure class="photo enter">
+        <div class="frame"><img src="images/winter.jpg" alt="شخصان يجلسان في الثلج أمام غابة صنوبر مغطاة بالثلج"></div>
+        <figcaption class="caption">غابة صنوبر تحت الثلج</figcaption>
+      </figure>
     </div>
   </div>
 
   <section id="story">
     <div class="story">
       <div>
-        <p class="eyebrow reveal">الحكاية</p>
-        <h2 class="reveal d1">حين يهدأ كل شيء،<br>يبقى الأهمّ.</h2>
+        <p class="eyebrow">الحكاية</p>
+        <h2>حين يهدأ كل شيء،<br>يبقى الأهمّ</h2>
       </div>
       <div>
-        <p class="reveal">في يومٍ أبيض بلا ضجيج، توقّف الوقت قليلًا. لا شيء حولنا سوى أشجار الصنوبر والثلج الذي يغطّي كل الطرق.</p>
-        <p class="reveal d1">هو بعُدّته الكاملة، وهي بمعطفها الأبيض. عالمان مختلفان، يلتقيان في الصورة نفسها، ويبدوان كأنهما خُلقا لها.</p>
-        <div class="facts reveal d2">
+        <p>في يومٍ أبيض بلا ضجيج، توقّف الوقت قليلًا. لا شيء حولنا سوى أشجار الصنوبر والثلج الذي يغطّي كل الطرق.</p>
+        <p>هو بعُدّته الكاملة، وهي بمعطفها الأبيض. عالمان مختلفان، يلتقيان في الصورة نفسها، ويبدوان كأنهما خُلقا لها.</p>
+        <div class="facts">
           <div class="fact"><b>المكان</b><span>غابة صنوبر تحت الثلج</span></div>
           <div class="fact"><b>الطقس</b><span>ثلج خفيف لا يتوقّف</span></div>
           <div class="fact"><b>الإحساس</b><span>هدوء وطمأنينة</span></div>
@@ -262,33 +238,45 @@
   <section id="moments">
     <div class="gallery-head">
       <div>
-        <p class="eyebrow reveal">اللحظات</p>
-        <h2 class="reveal d1">تفاصيل صغيرة</h2>
+        <p class="eyebrow">اللحظات</p>
+        <h2>تفاصيل صغيرة</h2>
       </div>
-      <p class="reveal d2">اضغط على أي صورة لتراها بحجم أكبر.</p>
+      <p>اضغط على أي صورة لتكبيرها</p>
     </div>
-    <div class="grid">
-      <button class="shot g1 reveal" data-full="images/winter.jpg"><img src="images/winter.jpg" alt="الصورة كاملة" loading="lazy" style="object-position:50% 20%"><figcaption>الصورة كاملة</figcaption></button>
-      <button class="shot g2 reveal d1" data-full="images/forest.jpg"><img src="images/forest.jpg" alt="شخصان أمام غابة صنوبر مغطاة بالثلج" loading="lazy"><figcaption>معًا</figcaption></button>
-      <button class="shot g3 reveal d2" data-full="images/her.jpg"><img src="images/her.jpg" alt="ابتسامة تحت قبعة صوفية" loading="lazy" style="object-position:50% 30%"><figcaption>ابتسامة</figcaption></button>
-      <button class="shot g4 reveal d3" data-full="images/him.jpg"><img src="images/him.jpg" alt="نظرة ثابتة تحت الخوذة" loading="lazy" style="object-position:50% 40%"><figcaption>ثبات</figcaption></button>
+    <div class="row">
+      <figure class="shot s-wide">
+        <button data-full="images/forest.jpg"><img src="images/forest.jpg" alt="شخصان أمام غابة صنوبر مغطاة بالثلج" loading="lazy" style="object-position:50% 40%"></button>
+        <figcaption class="caption">معًا</figcaption>
+      </figure>
+      <figure class="shot s-tall">
+        <button data-full="images/her.jpg"><img src="images/her.jpg" alt="ابتسامة تحت قبعة صوفية" loading="lazy" style="object-position:50% 30%"></button>
+        <figcaption class="caption">ابتسامة</figcaption>
+      </figure>
+      <figure class="shot s-tall">
+        <button data-full="images/him.jpg"><img src="images/him.jpg" alt="نظرة ثابتة تحت الخوذة" loading="lazy" style="object-position:50% 40%"></button>
+        <figcaption class="caption">ثبات</figcaption>
+      </figure>
     </div>
   </section>
 
   <section id="words" class="quote">
-    <blockquote class="reveal">بعض الأماكن باردة،<br>لكن <span>من معك</span> يجعلها دافئة.</blockquote>
-    <cite class="reveal d1">— من دفتر الذكريات</cite>
+    <blockquote>بعض الأماكن باردة،<br>لكن <span>من معك</span> يجعلها دافئة</blockquote>
+    <cite>من دفتر الذكريات</cite>
   </section>
 </main>
 
 <footer>
   <span>حكاية شتاء</span>
-  <a href="#top">العودة للأعلى ↑</a>
+  <a href="#top">العودة للأعلى
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </a>
 </footer>
 
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="عرض الصورة">
-  <button aria-label="إغلاق">×</button>
-  <img alt="">
+  <button class="close" aria-label="إغلاق">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+  </button>
+  <figure><img alt=""><figcaption></figcaption></figure>
 </div>
 
 <script>
@@ -296,7 +284,7 @@
   const root = document.documentElement;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // الثيمات
+  // الأمزجة
   const buttons = document.querySelectorAll('.themes button');
   const setTheme = t => {
     root.dataset.mood = t;
@@ -308,67 +296,56 @@
 
   // الشريط عند التمرير
   const header = document.querySelector('header');
-  addEventListener('scroll', () => header.classList.toggle('scrolled', scrollY > 20), { passive: true });
-
-  // الظهور عند التمرير
-  const io = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-  }), { threshold: .15 });
-  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-
-  // ميلان الصورة مع حركة الفأرة
-  const tilt = document.getElementById('tilt');
-  if (!reduce && matchMedia('(hover: hover)').matches) {
-    tilt.parentElement.addEventListener('mousemove', e => {
-      const r = tilt.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-      tilt.style.transform = `rotateY(${x * 8}deg) rotateX(${-y * 8}deg)`;
-    });
-    tilt.parentElement.addEventListener('mouseleave', () => tilt.style.transform = '');
-  }
+  const onScroll = () => header.classList.toggle('scrolled', scrollY > 8);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
   // عارض الصور
-  const lb = document.getElementById('lightbox'), lbImg = lb.querySelector('img');
-  const close = () => lb.classList.remove('open');
-  document.querySelectorAll('.shot').forEach(s => s.addEventListener('click', () => {
-    lbImg.src = s.dataset.full; lbImg.alt = s.querySelector('img').alt; lb.classList.add('open');
-    lb.querySelector('button').focus();
+  const lb = document.getElementById('lightbox'), lbImg = lb.querySelector('img'), lbCap = lb.querySelector('figcaption');
+  const closeBtn = lb.querySelector('.close');
+  let opener = null;
+  const close = () => { if (!lb.classList.contains('open')) return; lb.classList.remove('open'); opener && opener.focus(); };
+  document.querySelectorAll('.shot button').forEach(s => s.addEventListener('click', () => {
+    opener = s;
+    lbImg.src = s.dataset.full; lbImg.alt = s.querySelector('img').alt;
+    lbCap.textContent = s.parentElement.querySelector('figcaption').textContent;
+    lb.classList.add('open'); closeBtn.focus();
   }));
   lb.addEventListener('click', e => { if (e.target !== lbImg) close(); });
   addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
 
-  // تساقط الثلج
+  // ثلج خفيف في البطل فقط
+  if (reduce) return;
   const c = document.getElementById('snow'), ctx = c.getContext('2d');
-  let w, h, flakes = [];
+  let w, h, flakes = [], visible = true;
   const resize = () => {
     const dpr = Math.min(devicePixelRatio || 1, 2);
-    w = innerWidth; h = innerHeight; c.width = w * dpr; c.height = h * dpr; c.style.width = w + 'px'; c.style.height = h + 'px';
+    w = c.clientWidth; h = c.clientHeight; c.width = w * dpr; c.height = h * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const n = Math.round(Math.min(160, w * h / 9000));
+    const n = Math.round(Math.min(90, w * h / 16000));
     flakes = Array.from({ length: n }, () => ({
-      x: Math.random() * w, y: Math.random() * h, r: Math.random() * 2.4 + .6,
-      s: Math.random() * .6 + .25, d: Math.random() * Math.PI * 2, o: Math.random() * .5 + .35
+      x: Math.random() * w, y: Math.random() * h, r: Math.random() * 1.8 + .6,
+      s: Math.random() * .35 + .2, d: Math.random() * Math.PI * 2, o: Math.random() * .4 + .4
     }));
   };
   resize(); addEventListener('resize', resize);
-  let wind = 0;
-  addEventListener('mousemove', e => { wind = (e.clientX / w - .5) * .8; });
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(c);
   const draw = () => {
+    requestAnimationFrame(draw);
+    if (!visible) return;
     ctx.clearRect(0, 0, w, h);
-    const rgb = getComputedStyle(root).getPropertyValue('--flake').trim();
+    const cs = getComputedStyle(root);
+    const rgb = cs.getPropertyValue('--flake').trim(), k = parseFloat(cs.getPropertyValue('--flake-o'));
     const light = root.dataset.mood !== 'night';
     for (const f of flakes) {
-      f.d += .01; f.y += f.s * (f.r * .6); f.x += Math.sin(f.d) * .4 + wind * f.r * .3;
-      if (f.y > h + 5) { f.y = -5; f.x = Math.random() * w; }
-      if (f.x > w + 5) f.x = -5; if (f.x < -5) f.x = w + 5;
+      f.d += .008; f.y += f.s * f.r * .5; f.x += Math.sin(f.d) * .25;
+      if (f.y > h + 4) { f.y = -4; f.x = Math.random() * w; }
       ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(${rgb},${f.o})`;
-      if (light) { ctx.shadowColor = 'rgba(40,70,90,.35)'; ctx.shadowBlur = 3; } else { ctx.shadowBlur = 6; ctx.shadowColor = `rgba(${rgb},.8)`; }
+      ctx.fillStyle = `rgba(${rgb},${f.o * k})`;
+      if (light) { ctx.lineWidth = .5; ctx.strokeStyle = `rgba(40,60,75,${f.o * .25})`; ctx.stroke(); }
       ctx.fill();
     }
-    requestAnimationFrame(draw);
   };
-  if (!reduce) draw();
+  draw();
 })();
 </script>
 </body>
