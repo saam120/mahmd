@@ -7,6 +7,14 @@
     "supabase": {
       "type": "http",
       "url": "https://mcp.supabase.com/mcp?read_only=true"
+    },
+    "firebase": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "firebase-tools@latest",
+        "mcp"
+      ]
     }
   }
 }

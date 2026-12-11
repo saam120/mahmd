@@ -7,9 +7,10 @@ A personal toolkit, not an app. There is no build, no package manager and no tes
 - `.claude/skills/`: 101 skills that Claude Code loads in any session opened here, including cloud sessions, where `/plugin` isn't available. Most are vendored from upstream repos; `README.md` lists each source, its pinned commit and its license.
 - `tools/`: integration guides the marketing skills link to (`REGISTRY.md` is the index, `SETUP.md` the setup guide, `integrations/` and `clis/` one file per tool). Vendored; don't edit.
 - `site/`: a single-page personal photo site (see below).
-- `.mcp.json`: MCP servers for every session, both over HTTP:
+- `.mcp.json`: MCP servers for every session:
   - Context7 (library docs), no API key.
   - Supabase, read-only (`?read_only=true`; remove it to allow writes). On a local machine Claude Code signs in through the browser (OAuth). In cloud sessions there's no browser: a Supabase personal access token is saved as a network secret for `mcp.supabase.com` on the cloud environment, and the proxy adds it to requests. Never put the token in `.mcp.json`.
+  - Firebase, the official server in the Firebase CLI (`npx -y firebase-tools@latest mcp`, run locally, not over HTTP). It picks its tools from `firebase.json` and the active project. It uses the CLI's sign-in: run `firebase login` on your own machine. Cloud sessions have no browser to sign in with, so there it only has the tools that need no account until another way to sign in is set up. Never commit a service-account key or `FIREBASE_TOKEN`.
 
 ## Pushing changes
 
