@@ -95,3 +95,26 @@ before calling work done. MIT license: see `LICENSE-superpowers`.
 
 To update, copy `skills/*` except `using-superpowers` from a newer checkout of
 the upstream repo.
+
+## CLI-Anything skill
+
+`.claude/skills/cli-anything/` comes from
+[HKUDS/CLI-Anything](https://github.com/HKUDS/CLI-Anything) (commit `34f5195`).
+It builds, refines, tests and validates a stateful Python command-line
+interface (a "harness") for a GUI application from its source code or GitHub
+repository, so an agent can drive the software from the terminal. Apache 2.0:
+the license is in `LICENSE` inside the skill folder. Generated harnesses need
+Python 3.10 or later, and the target software installed to run end to end.
+
+It is the upstream `codex-skill`, assembled by its own installer, which copies
+the methodology (`HARNESS.md`, the build, refine, test, validate and list
+specifications, guides and helper scripts) from `cli-anything-plugin/` into one
+self-contained folder. The instructions say "Codex" but are not specific to it;
+the same skill works in Claude Code. The installer, its tests and the
+Codex-only `agents/openai.yaml` are left out. The 71 ready-made per-app skills
+and the CLI-Hub catalog skill upstream are not included.
+
+To update, from a newer upstream checkout run
+`CODEX_HOME=<tmp> bash codex-skill/scripts/install.sh`, copy
+`<tmp>/skills/cli-anything/` here without `agents/`, `tests/` and the install
+scripts, and add the repo's `LICENSE`.
