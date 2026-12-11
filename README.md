@@ -55,3 +55,18 @@ screen in nine passes. CC BY 4.0: keep the credit; the license is in
 scripts need Playwright, and the video also needs ffmpeg.
 
 To update, copy `skills/unslop/` from a newer checkout of the upstream repo.
+
+## Motion skills
+
+`.claude/skills/` also holds the 10 core skills from
+[iart-ai/motion-skills](https://github.com/iart-ai/motion-skills) (commit `eaa7341`):
+animated-infographic, animation-principles, chart-animation, explainer-video,
+javascript-animation, lower-thirds, motion-art-direction, remotion-video,
+repo-launch-video and talking-head-b-roll. They make motion graphics and video
+from code (canvas, Remotion, HTML), with render and frame-check scripts. MIT
+license: see `LICENSE-motion-skills`. Rendering needs Node and ffmpeg;
+talking-head-b-roll's transcription uses a local whisper.cpp model or an optional
+ElevenLabs key.
+
+To update, copy `skills/*` from a newer checkout of the upstream repo (the
+upstream `skills.sync.json` lists which pack repo each skill comes from).
