@@ -70,3 +70,20 @@ ElevenLabs key.
 
 To update, copy `skills/*` from a newer checkout of the upstream repo (the
 upstream `skills.sync.json` lists which pack repo each skill comes from).
+
+## Superpowers skills
+
+`.claude/skills/` also holds the 15 skills from
+[obra/superpowers](https://github.com/obra/superpowers) (commit `22f0b46`) by
+Jesse Vincent: brainstorming, diagnosing-superpowers, dispatching-parallel-agents,
+executing-plans, finishing-a-development-branch, receiving-code-review,
+requesting-code-review, subagent-driven-development, systematic-debugging,
+test-driven-development, using-git-worktrees, using-superpowers,
+verification-before-completion, writing-plans and writing-skills. They give
+Claude a software-development workflow: brainstorm, plan, test first, debug
+systematically, review and verify before calling work done. MIT license: see
+`LICENSE-superpowers`. The upstream plugin's SessionStart hook, which loads
+using-superpowers at the start of every session, isn't included; the skills
+load on demand like the others.
+
+To update, copy `skills/*` from a newer checkout of the upstream repo.
