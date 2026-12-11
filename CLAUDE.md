@@ -4,7 +4,7 @@
 
 A personal toolkit, not an app. There is no build, no package manager and no test suite.
 
-- `.claude/skills/`: 101 skills that Claude Code loads in any session opened here, including cloud sessions, where `/plugin` isn't available. Most are vendored from upstream repos; `README.md` lists each source, its pinned commit and its license.
+- `.claude/skills/`: 100 skills that Claude Code loads in any session opened here, including cloud sessions, where `/plugin` isn't available. Most are vendored from upstream repos; `README.md` lists each source, its pinned commit and its license.
 - `tools/`: integration guides the marketing skills link to (`REGISTRY.md` is the index, `SETUP.md` the setup guide, `integrations/` and `clis/` one file per tool). Vendored; don't edit.
 - `site/`: a single-page personal photo site (see below).
 - `.mcp.json`: MCP servers for every session. Currently only Context7 (library docs), over HTTP with no API key.
@@ -20,6 +20,8 @@ A personal toolkit, not an app. There is no build, no package manager and no tes
 - Don't edit vendored skills in place; changes are lost on the next update. To update one, copy the folder from a newer upstream checkout and update the commit in `README.md`.
 - Keep each skill's license and notice files, and the credit for unslop (CC BY 4.0).
 - When adding a skill, add a `README.md` section with its source, pinned commit, license and how to update it.
+- Superpowers skills name each other as `superpowers:<name>`; here that means the skill `<name>`. Don't commit the specs and plans they write to `docs/superpowers/`: keep them in the scratchpad unless the user asks to keep one.
+- To create or edit a skill in this repo (the taste skill included), use `skill-creator`, not Superpowers' `writing-skills`.
 
 ## Taste skill
 

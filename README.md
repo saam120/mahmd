@@ -73,17 +73,25 @@ upstream `skills.sync.json` lists which pack repo each skill comes from).
 
 ## Superpowers skills
 
-`.claude/skills/` also holds the 15 skills from
+`.claude/skills/` also holds 14 of the 15 skills from
 [obra/superpowers](https://github.com/obra/superpowers) (commit `22f0b46`) by
 Jesse Vincent: brainstorming, diagnosing-superpowers, dispatching-parallel-agents,
 executing-plans, finishing-a-development-branch, receiving-code-review,
 requesting-code-review, subagent-driven-development, systematic-debugging,
-test-driven-development, using-git-worktrees, using-superpowers,
-verification-before-completion, writing-plans and writing-skills. They give
-Claude a software-development workflow: brainstorm, plan, test first, debug
-systematically, review and verify before calling work done. MIT license: see
-`LICENSE-superpowers`. The upstream plugin's SessionStart hook, which loads
-using-superpowers at the start of every session, isn't included; the skills
-load on demand like the others.
+test-driven-development, using-git-worktrees, verification-before-completion,
+writing-plans and writing-skills. They give Claude a software-development
+workflow: brainstorm, plan, test first, debug systematically, review and verify
+before calling work done. MIT license: see `LICENSE-superpowers`.
 
-To update, copy `skills/*` from a newer checkout of the upstream repo.
+- using-superpowers and the upstream SessionStart hook are left out on purpose:
+  they make every session start with skill checks and send any creative work
+  through brainstorming first, which is too heavy for small edits here.
+- The skills refer to each other as `superpowers:<name>` (for example
+  `superpowers:writing-plans`). Here they are plain project skills, so
+  `superpowers:<name>` means the skill `<name>`.
+- The brainstorming visual companion keeps its files in `.superpowers/`, which
+  `.gitignore` excludes. It reports its version as "unknown" because the
+  upstream `package.json` isn't vendored.
+
+To update, copy `skills/*` except `using-superpowers` from a newer checkout of
+the upstream repo.
