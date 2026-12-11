@@ -7,7 +7,9 @@ A personal toolkit, not an app. There is no build, no package manager and no tes
 - `.claude/skills/`: 101 skills that Claude Code loads in any session opened here, including cloud sessions, where `/plugin` isn't available. Most are vendored from upstream repos; `README.md` lists each source, its pinned commit and its license.
 - `tools/`: integration guides the marketing skills link to (`REGISTRY.md` is the index, `SETUP.md` the setup guide, `integrations/` and `clis/` one file per tool). Vendored; don't edit.
 - `site/`: a single-page personal photo site (see below).
-- `.mcp.json`: MCP servers for every session. Currently only Context7 (library docs), over HTTP with no API key.
+- `.mcp.json`: MCP servers for every session, both over HTTP:
+  - Context7 (library docs), no API key.
+  - Supabase, read-only (`?read_only=true`; remove it to allow writes). On a local machine Claude Code signs in through the browser (OAuth). In cloud sessions there's no browser: a Supabase personal access token is saved as a network secret for `mcp.supabase.com` on the cloud environment, and the proxy adds it to requests. Never put the token in `.mcp.json`.
 
 ## Pushing changes
 
