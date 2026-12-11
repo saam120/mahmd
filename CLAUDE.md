@@ -4,7 +4,7 @@
 
 A personal toolkit, not an app. There is no build, no package manager and no test suite.
 
-- `.claude/skills/`: 76 skills that Claude Code loads in any session opened here, including cloud sessions, where `/plugin` isn't available. Most are vendored from upstream repos; `README.md` lists each source, its pinned commit and its license.
+- `.claude/skills/`: 86 skills that Claude Code loads in any session opened here, including cloud sessions, where `/plugin` isn't available. Most are vendored from upstream repos; `README.md` lists each source, its pinned commit and its license.
 - `tools/`: integration guides the marketing skills link to (`REGISTRY.md` is the index, `SETUP.md` the setup guide, `integrations/` and `clis/` one file per tool). Vendored; don't edit.
 - `site/`: a single-page personal photo site (see below).
 - `.mcp.json`: MCP servers for every session. Currently only Context7 (library docs), over HTTP with no API key.
