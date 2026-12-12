@@ -79,6 +79,10 @@ th,td{text-align:start;padding:10px 12px;border-block-end:1px solid var(--line)}
 th{color:var(--mute);font-weight:500;font-size:14px}
 td.in{color:var(--sky)}td.out{color:var(--pink)}
 .g5{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.team{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-block-start:12px}
+.team>div{display:grid;gap:2px;border-inline-start:3px solid var(--sky);padding-inline:12px}
+.team b{font-weight:500}
+.team-card{background:var(--card2);border-radius:12px;padding:16px;display:grid;gap:8px;align-content:start}
 .person{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,170px) minmax(0,150px) auto;gap:8px;align-items:center;padding-block:8px;border-block-end:1px solid var(--line)}
 @media(max-width:700px){.person{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.person>:first-child{grid-column:1/-1}}
 #toasts{position:fixed;inset-block-start:12px;inset-inline:12px;z-index:20;display:grid;gap:8px;justify-items:center;pointer-events:none}
@@ -123,6 +127,8 @@ dialog form{display:grid;gap:12px}
     <div class="chips" id="sitef" aria-label="الموقع"></div>
   </div>
 
+  <section class="panel" id="team" hidden style="margin-block-end:16px" aria-label="فريق الموقع"></section>
+
   <section id="v-req">
     <div class="chips" id="statf" aria-label="الحالة" style="margin-block-end:16px"></div>
     <div class="layout" id="reqlay">
@@ -164,8 +170,9 @@ dialog form{display:grid;gap:12px}
   <section id="v-set" hidden>
     <div class="layout">
       <div class="panel">
-        <h2>أسماء المواقع</h2>
-        <form id="sitesf"><div class="g5" id="sitesin"></div><div><button class="btn pink">حفظ الأسماء</button></div></form>
+        <h2>المواقع وفرق العمل</h2>
+        <p class="mute" style="margin-top:0">اسم كل موقع وأسماء فريقه. تظهر الأسماء لكل من يفتح الموقع.</p>
+        <form id="sitesf"><div class="g5" id="sitesin"></div><div><button class="btn pink">حفظ</button></div></form>
       </div>
       <div class="panel">
         <h2>الموظفون وأدوارهم</h2>
@@ -187,6 +194,7 @@ dialog form{display:grid;gap:12px}
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ROLES={gm:'المدير العام',pm:'مدير المشاريع',buy:'مسئول المشتريات',site:'مسئول موقع'};
+const TEAM=[['project_manager','مدير المشروع'],['engineer','مهندس المشروع'],['labor_supervisor','مسئول العمال'],['storekeeper','أمين المستودع']];
 const ST={pending:'بانتظار موافقة مدير المشاريع',approved:'معتمد، عند المشتريات',done:'تم التنفيذ',rejected:'مرفوض'};
 const fmtD=new Intl.DateTimeFormat('ar-u-nu-latn-ca-gregory',{dateStyle:'medium',timeStyle:'short'});
 const num=new Intl.NumberFormat('ar-u-nu-latn',{maximumFractionDigits:2});
@@ -310,11 +318,18 @@ const roleSel=v=>'<select data-k="role" aria-label="الدور">'+Object.entries
 const siteSel=v=>'<select data-k="site" aria-label="الموقع">'+sites.map(s=>'<option value="'+s.id+'"'+(s.id===v?' selected':'')+'>'+esc(s.name)+'</option>').join('')+'</select>';
 function drawSet(){
   if(!admin)return;
-  const si=$('#sitesin');if(!si.contains(document.activeElement))si.innerHTML=sites.map((s,i)=>'<label>الموقع '+(i+1)+'<input name="'+s.id+'" value="'+esc(s.name)+'"></label>').join('');
+  const si=$('#sitesin');if(!$('#sitesf').contains(document.activeElement))si.innerHTML=sites.map((s,i)=>'<div class="team-card"><label>اسم الموقع '+(i+1)+'<input name="'+s.id+'" value="'+esc(s.name)+'"></label>'+TEAM.map(([k,l])=>'<label>'+l+'<input name="'+s.id+'.'+k+'" value="'+esc(s[k]||'')+'"></label>').join('')+'</div>').join('');
   const ids=Object.keys(roles);
   $('#members').innerHTML=ids.length?ids.map(id=>{const m=roles[id];return '<div class="person" data-id="'+esc(id)+'"><span>'+esc(nm(id)||'موظف')+'</span><span class="mute">'+esc(ROLES[m.role]||'')+'</span><span class="mute">'+(m.role==='site'?esc(siteName(m.site)):'كل المواقع')+'</span><button class="btn line" data-a="rm">إزالة</button></div>'}).join(''):'<p class="mute">لم يُضف أحد بعد.</p>';
 }
-function drawAll(){drawWho();drawTabs();if(tab==='req')drawReqs();if(tab==='acc'){drawChips();drawAcc()}if(tab==='set')drawSet()}
+function drawTeam(){
+  const el=$('#team'),id=curSite(),s=sites.find(x=>x.id===id);
+  el.hidden=!(R()&&tab!=='set'&&s);if(el.hidden)return;
+  el.innerHTML='<h3>فريق '+esc(s.name)+'</h3>'+(TEAM.some(([k])=>s[k])
+    ?'<div class="team">'+TEAM.map(([k,l])=>'<div><span class="mute">'+l+'</span>'+(s[k]?'<b>'+esc(s[k])+'</b>':'<span class="mute">لم يُحدَّد</span>')+'</div>').join('')+'</div>'
+    :'<p class="mute" style="margin-block:8px 0">لم تُضف أسماء الفريق بعد. يضيفها المدير العام من الإعدادات.</p>');
+}
+function drawAll(){drawWho();drawTabs();drawTeam();if(tab==='req')drawReqs();if(tab==='acc'){drawChips();drawAcc()}if(tab==='set')drawSet()}
 
 async function loadNames(ids){
   if(!user)return;const miss=[...new Set(ids)].filter(i=>i&&!(i in names));if(!miss.length)return;
@@ -359,8 +374,8 @@ $('#newtx').addEventListener('submit',async e=>{
   try{await S.set('tx',id,{id,site,kind:f.kind.value,amount:amt,desc:f.desc.value.trim(),at:Date.now(),by:me.id});f.amt.value='';f.desc.value=''}catch(x){err(x)}
 });
 $('#sitesf').addEventListener('submit',async e=>{
-  e.preventDefault();const f=e.target;const ns=sites.map(s=>({id:s.id,name:(f[s.id].value.trim()||s.name)}));
-  try{await S.set('config','main',{sites:ns});toast('حُفظت أسماء المواقع')}catch(x){err(x)}
+  e.preventDefault();const f=e.target;const ns=sites.map(s=>({id:s.id,name:(f[s.id].value.trim()||s.name),...Object.fromEntries(TEAM.map(([k])=>[k,f[s.id+'.'+k].value.trim()]))}));
+  try{await S.set('config','main',{sites:ns});document.activeElement?.blur();toast('حُفظت بيانات المواقع')}catch(x){err(x)}
 });
 let qt=0;
 async function search(){
@@ -388,6 +403,8 @@ function seed(){
     {no:'417955',site:'s3',at:n-26*h,apAt:n-20*h,items:[{n:'بلوك 20 سم',q:'2000',u:'حبة'}],note:'',status:'approved'},
     {no:'416020',site:'s2',at:n-70*h,apAt:n-66*h,dnAt:n-50*h,items:[{n:'كيابل 6 مم',q:'300',u:'متر'}],cost:4350,vendor:'مؤسسة النور',status:'done'},
     {no:'415770',site:'s5',at:n-90*h,rjAt:n-88*h,items:[{n:'سقالات',q:'40',u:'قطعة'}],reason:'متوفرة في مستودع الموقع 4',status:'rejected'}];
+  const tm=[['م. خالد الزهراني','م. سامي الحربي','أبو فهد','سعيد القحطاني'],['م. خالد الزهراني','م. ريم الشهري','أبو ناصر','ماجد السبيعي'],['م. عبدالله الغامدي','م. نورة الدوسري','أبو سالم','تركي المطيري'],[],['','م. هاني العتيبي','','']];
+  mem.config={main:{id:'main',sites:sites.map((s,i)=>({...s,...Object.fromEntries(TEAM.map(([k],j)=>[k,tm[i][j]||'']))}))}};
   mem.requests={};R1.forEach(r=>{const id=uid()+r.no;mem.requests[id]={...r,id,by:'demo'}});
   mem.tx={};[['s1','in',50000,'عهدة بداية الشهر',200],['s1','out',12400,'أجور عمالة',150],['s2','in',30000,'عهدة بداية الشهر',200],['s2','out',4350,'مشتريات طلب 416020 · مؤسسة النور',50],['s3','in',40000,'عهدة بداية الشهر',200],['s4','in',25000,'عهدة بداية الشهر',200],['s4','out',27100,'تأجير معدات',30],['s5','in',35000,'عهدة بداية الشهر',200]]
    .forEach(([site,kind,amount,desc,ago])=>{const id=uid()+site+ago;mem.tx[id]={id,site,kind,amount,desc,at:n-ago*h,by:'demo'}});
