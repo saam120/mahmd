@@ -1,0 +1,51 @@
+{
+  "expo": {
+    "name": "نظام المواقع",
+    "slug": "sites-system",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.example.sitessystem"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#0a2540",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "package": "com.example.sitessystem"
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "name": "نظام المواقع",
+      "shortName": "المواقع",
+      "lang": "ar",
+      "themeColor": "#0a2540",
+      "backgroundColor": "#0a2540",
+      "output": "single"
+    },
+    "plugins": [
+      "expo-font",
+      [
+        "expo-localization",
+        {
+          "supportsRTL": true,
+          "forcesRTL": true
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "color": "#ff5c8a"
+        }
+      ]
+    ],
+    "scheme": "sitessystem",
+    "backgroundColor": "#0a2540"
+  }
+}
