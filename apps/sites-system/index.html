@@ -375,7 +375,7 @@ $('#newtx').addEventListener('submit',async e=>{
 });
 $('#sitesf').addEventListener('submit',async e=>{
   e.preventDefault();const f=e.target;const ns=sites.map(s=>({id:s.id,name:(f[s.id].value.trim()||s.name),...Object.fromEntries(TEAM.map(([k])=>[k,f[s.id+'.'+k].value.trim()]))}));
-  try{await S.set('config','main',{sites:ns});document.activeElement?.blur();toast('حُفظت بيانات المواقع')}catch(x){err(x)}
+  try{await S.set('config','main',{sites:ns});document.activeElement?.blur();drawSet();toast('حُفظت بيانات المواقع')}catch(x){err(x)}
 });
 let qt=0;
 async function search(){
