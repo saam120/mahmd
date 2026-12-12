@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>طلبات الشراء والاعتماد</title>
+<meta name="claude:search" content="نظام دائرة مالية لطلبات شراء مواد المشاريع: أمين المستودع يقدّم الطلب، ويمر على مدير المشروع ومدير المشاريع وإدارة المشتريات للتسعير ثم الاعتماد النهائي. عند الاعتماد تصل إشعارات للإدارة وتُقيد القيمة في حساب المشروع تحت بندها مثل الحديد أو الخرسانة. لوحات تحكم بالعربية من اليمين لليسار بمسار مراحل وأرقام رئيسية وجداول.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#0f1217);--ink:light-dark(#10131a,#e8ebf0);--mute:light-dark(#5b6472,#9aa3b2);
+--line:light-dark(#e3e6ec,#272c37);--soft:light-dark(#f4f6f9,#161a22);--pr:light-dark(#0b4f8a,#6aaee8);
+--band:light-dark(#0b4f8a,#0a2c4d);--red:light-dark(#c1121f,#ff6b6b);--ok:light-dark(#0b4f8a,#6aaee8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.15;font-weight:700}
+h2{font-size:clamp(20px,2.2vw,24px)}
+h3{font-size:17px}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer;min-height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--line);background:var(--bg);font-weight:600}
+button.p{background:var(--pr);border-color:var(--pr);color:#fff}
+:root:where([data-theme=dark]) button.p,:root:not([data-theme=light]) button.p{color:light-dark(#fff,#0f1217)}
+button.bad{color:var(--red);border-color:currentColor}
+button.ghost{border-color:transparent;background:transparent}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,tr:focus-visible{outline:3px solid var(--pr);outline-offset:2px}
+input,select,textarea{min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);width:100%}
+textarea{min-height:72px;resize:vertical}
+label{display:grid;gap:4px;font-size:14px;color:var(--mute);font-weight:500}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.top{background:var(--band);color:#fff;padding-block:14px;position:sticky;top:0;z-index:5}
+.top .wrap{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
+.brand{flex:1 1 220px}
+.brand b{display:block;font-size:19px}
+.brand span{font-size:14px;opacity:.8}
+.roles{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.roles button{flex:none;color:#fff;background:transparent;border-color:rgba(255,255,255,.35);font-weight:500;min-height:40px;padding:0 14px}
+.roles button[aria-pressed=true]{background:#fff;color:#0b4f8a;font-weight:700;border-color:#fff}
+.bell{position:relative;color:#fff;background:transparent;border-color:rgba(255,255,255,.35)}
+.bell i{position:absolute;top:-6px;inset-inline-start:-6px;background:var(--red);color:#fff;border-radius:99px;font-style:normal;font-size:13px;min-width:22px;height:22px;display:grid;place-items:center;padding:0 5px}
+.bell i:empty{display:none}
+.mode{font-size:13px;background:var(--soft);color:var(--mute);padding:8px max(5vw,16px);text-align:center}
+.mode:empty{display:none}
+.head{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between;margin-block-end:20px}
+.head p{margin:4px 0 0;color:var(--mute)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.kpi{background:var(--bg);padding:18px 20px}
+.kpi small{display:block;color:var(--mute);font-size:14px}
+.kpi b{display:block;font-size:clamp(26px,3vw,36px);line-height:1.15;font-weight:700;font-variant-numeric:tabular-nums}
+.kpi em{font-style:normal;font-size:14px;color:var(--mute)}
+.kpi.hot b{color:var(--red)}
+.pipe{background:var(--band);color:#fff}
+.pipe h2{margin-block-end:4px}
+.pipe .sub{opacity:.8;margin:0 0 22px;font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;position:relative}
+.step{position:relative;padding-inline-end:12px;text-align:start;background:none;border:0;color:#fff;border-radius:0;min-height:0;padding-block:0;font-weight:400}
+.step::before{content:"";position:absolute;top:27px;inset-inline:0;height:2px;background:rgba(255,255,255,.3)}
+.step:last-child::before{inset-inline-end:auto;width:56px}
+.dot{font-style:normal;position:relative;width:56px;height:56px;border-radius:50%;background:#fff;color:#0b4f8a;display:grid;place-items:center;font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
+.step.me .dot{background:var(--red);color:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.35)}
+.step.zero .dot{background:#0d3d68;color:rgba(255,255,255,.75)}
+.step b{display:block;margin-block-start:10px;font-size:15px;line-height:1.3}
+.step span{display:block;font-size:13px;opacity:.8}
+.step:hover b{text-decoration:underline}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px;align-items:start}
+.card{border:1px solid var(--line);border-radius:12px;padding:20px;background:var(--bg)}
+.card>h3{margin-block-end:14px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.list{display:grid;gap:0}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:12px 4px;border-top:1px solid var(--line);text-align:start;background:none;border-radius:0;border-inline:0;border-bottom:0;min-height:0;font-weight:400;width:100%}
+.item:first-child{border-top:0}
+.item:hover{background:var(--soft)}
+.item b{font-weight:600}
+.item small{color:var(--mute);font-size:14px;grid-column:1}
+.item .amt{grid-row:1/3;grid-column:2;align-self:center;font-weight:700;font-variant-numeric:tabular-nums}
+.item.unread b::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);margin-inline-end:8px;vertical-align:middle}
+.empty{color:var(--mute);padding:18px 4px;font-size:15px}
+.chip{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:99px;background:var(--soft);color:var(--ink);white-space:nowrap}
+.chip.ok{background:var(--pr);color:light-dark(#fff,#0f1217)}
+.chip.no{background:var(--red);color:#fff}
+.chip.me{outline:2px solid var(--red);outline-offset:-2px}
+.ledger{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:28px}
+@media(max-width:820px){.ledger{grid-template-columns:minmax(0,1fr)}}
+.big{font-size:clamp(34px,4.5vw,48px);font-weight:700;line-height:1.05;font-variant-numeric:tabular-nums}
+.meter{height:10px;background:var(--soft);border-radius:99px;overflow:hidden;margin-block:12px 6px}
+.meter i{display:block;height:100%;background:var(--pr)}
+.meter.over i{background:var(--red)}
+.cat{display:grid;grid-template-columns:8.5em minmax(0,1fr) auto;gap:12px;align-items:center;padding-block:8px;border-top:1px solid var(--line)}
+.cat:first-child{border-top:0}
+.cat .bar{height:14px;background:var(--soft);border-radius:4px;overflow:hidden}
+.cat .bar i{display:block;height:100%;background:var(--pr)}
+.cat .bar i.top{background:var(--red)}
+.cat b{font-variant-numeric:tabular-nums;font-weight:600}
+.cat small{color:var(--mute)}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-block-end:14px}
+.filters>*{flex:1 1 180px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:start;color:var(--mute);font-weight:500;font-size:14px;padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:var(--soft)}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.form{display:grid;gap:14px}
+.row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px}
+.line{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr) minmax(0,1fr) 44px;gap:8px;align-items:end}
+.line button{padding:0;font-size:20px}
+@media(max-width:520px){.line{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px}.line label:first-child{grid-column:1/-1}}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+dialog{border:0;border-radius:14px;padding:0;width:min(760px,calc(100% - 24px));max-height:calc(100% - 24px);background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(10,15,25,.55)}
+.dh{background:var(--band);color:#fff;padding:18px 22px;display:flex;gap:12px;justify-content:space-between;align-items:start;position:sticky;top:0;z-index:1}
+.dh p{margin:4px 0 0;opacity:.85;font-size:15px}
+.dh button{color:#fff;background:transparent;border-color:rgba(255,255,255,.4);flex:none}
+.db{padding:20px 22px;display:grid;gap:22px}
+.track{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;list-style:none;margin:0;padding:0}
+.track li{font-size:13px;line-height:1.3;color:var(--mute);border-top:4px solid var(--line);padding-top:8px}
+.track li.done{border-color:var(--pr);color:var(--ink)}
+.track li.cur{border-color:var(--red);color:var(--ink);font-weight:700}
+@media(max-width:600px){.track{grid-template-columns:minmax(0,1fr)}.track li{border-top:0;border-inline-start:4px solid var(--line);padding:4px 10px}}
+.hist{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.hist li{display:grid;gap:2px;padding-inline-start:14px;border-inline-start:2px solid var(--line)}
+.hist small{color:var(--mute);font-size:13px}
+.hist q{font-size:15px;color:var(--mute)}
+.tot{display:flex;justify-content:space-between;gap:12px;align-items:baseline;border-top:2px solid var(--ink);padding-top:10px;font-weight:700;font-size:18px}
+.msg{color:var(--red);font-size:14px;min-height:1em;margin:0}
+.toast{position:fixed;bottom:20px;inset-inline:16px;margin-inline:auto;max-width:520px;background:var(--ink);color:var(--bg);padding:14px 18px;border-radius:10px;font-weight:500;z-index:20;opacity:0;transform:translateY(10px);transition:.2s;pointer-events:none}
+.toast.on{opacity:1;transform:none}
+.note{font-size:13px;color:var(--mute);margin:10px 0 0}
+.welcome{display:grid;gap:14px;justify-items:start;max-width:640px}
+.welcome p{margin:0;color:var(--mute)}
+.foot{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:700px){.top{position:static}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:700px){.steps{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:22px}.step::before{display:none}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><b>الدائرة المالية</b><span>طلبات الشراء والاعتماد وحسابات المشاريع</span></div>
+    <nav class="roles" id="roles" aria-label="الدور"></nav>
+    <button class="bell" id="bell" type="button" aria-label="الإشعارات">الإشعارات <i id="bellN"></i></button>
+  </div>
+</header>
+<div class="mode" id="mode"></div>
+<main id="app"><section class="band"><div class="wrap"><p class="empty">جارٍ تحميل البيانات…</p></div></section></main>
+<footer class="band foot"><div class="wrap">تبديل الدور من الشريط العلوي لعرض شاشة كل مستخدم. المسار: أمين المستودع ← مدير المشروع ← مدير المشاريع ← إدارة المشتريات ← مدير المشاريع ← مدير المشروع ← أمين المستودع ومهندس المشروع.</div></footer>
+
+<dialog id="dlg" aria-labelledby="dT"><div class="dh"><div><h2 id="dT"></h2><p id="dS"></p></div><button type="button" id="dX">إغلاق</button></div><div class="db" id="dB"></div></dialog>
+<dialog id="ndlg" aria-labelledby="nT"><div class="dh"><div><h2 id="nT">الإشعارات</h2><p id="nS"></p></div><button type="button" id="nX">إغلاق</button></div><div class="db"><div class="actions"><button type="button" id="nAll">تحديد الكل كمقروء</button></div><div class="list" id="nL"></div></div></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const ROLES={store:'أمين المستودع',eng:'مهندس المشروع',pm:'مدير المشروع',pd:'مدير المشاريع',buy:'إدارة المشتريات',gm:'المدير العام'};
+const CATS=['حديد','خرسانة جاهزة','أسمنت ورمل','بلوك وطوب','كهرباء','سباكة','أخشاب وشدات','دهانات','عوازل','معدات وإيجارات','أخرى'];
+const UNITS=['طن','م³','م²','م.ط','كيس','حبة','لفة','لتر','يوم','مقطوعية'];
+const CUR='ر.س';
+const ST={pm1:['مراجعة مدير المشروع','pm'],pd1:['اعتماد مدير المشاريع','pd'],buy:['تسعير المشتريات','buy'],pd2:['اعتماد التسعير','pd'],pm2:['الاعتماد النهائي','pm'],ok:['معتمد ومقيد',''],no:['مرفوض','']};
+const FLOW=['pm1','pd1','buy','pd2','pm2','ok'];
+const TRACK=['تقديم الطلب','مدير المشروع','مدير المشاريع','المشتريات','اعتماد التسعير','الاعتماد النهائي','قيد في حساب المشروع'];
+const ACT={
+ pm1:[{l:'رفع إلى مدير المشاريع',to:'pd1',p:1},{l:'رفض الطلب',to:'no',bad:1}],
+ pd1:[{l:'اعتماد وتحويل للمشتريات',to:'buy',p:1},{l:'إعادة لمدير المشروع',to:'pm1'},{l:'رفض',to:'no',bad:1}],
+ buy:[{l:'إرسال التسعير لمدير المشاريع',to:'pd2',p:1,price:1},{l:'إعادة لمدير المشاريع',to:'pd1'}],
+ pd2:[{l:'اعتماد السعر وتحويله لمدير المشروع',to:'pm2',p:1},{l:'إعادة للتسعير',to:'buy'},{l:'رفض',to:'no',bad:1}],
+ pm2:[{l:'اعتماد نهائي وقيد على المشروع',to:'ok',p:1},{l:'إعادة لمدير المشاريع',to:'pd2'},{l:'رفض',to:'no',bad:1}]
+};
+const NF=new Intl.NumberFormat('ar-u-nu-latn',{maximumFractionDigits:2});
+const money=v=>NF.format(Math.round((+v||0)*100)/100)+' '+CUR;
+const when=t=>t?new Date(t).toLocaleString('ar-u-nu-latn-ca-gregory',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}):'';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=s=>document.querySelector(s);
+const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const clone=o=>JSON.parse(JSON.stringify(o));
+
+let db=null,local=false,role='pd',S={projects:[],requests:[],notes:[]},got={},openId=null,openKey='',filt={q:'',s:'',p:''},ledP='';
+try{role=localStorage.getItem('fin-role')||role}catch(e){}
+if(!ROLES[role])role='pd';
+
+/* ---------- data ---------- */
+const LKEY='fin-local-v1';
+function loadLocal(){try{const o=JSON.parse(localStorage.getItem(LKEY)||'null');if(o&&o.requests)S=o}catch(e){}}
+function saveLocal(){try{localStorage.setItem(LKEY,JSON.stringify(S))}catch(e){}}
+async function put(col,o){
+  if(db){
+    try{await db.collection(col).doc(o.id).set(clone(o))}
+    catch(e){toast(e&&e.code==='invalid_argument'?'لا تملك صلاحية التعديل على هذه البيانات':e&&e.code==='quota_exceeded'?'امتلأت سعة قاعدة البيانات':'تعذر الحفظ، حاول مرة أخرى');throw e}
+  }else{const a=S[col],i=a.findIndex(x=>x.id===o.id);if(i<0)a.push(clone(o));else a[i]=clone(o);saveLocal();render()}
+}
+async function notify(roles,text,req){await put('notes',{id:uid('n'),at:Date.now(),roles,text,req:req||'',read:[]})}
+const proj=id=>S.projects.find(p=>p.id===id);
+const pName=id=>proj(id)?.name||'مشروع محذوف';
+const total=r=>(r.lines||[]).reduce((s,l)=>s+(+l.qty||0)*(+l.price||0),0);
+const owner=r=>ST[r.status]?.[1]||'';
+const mine=r=>owner(r)===role;
+const sorted=()=>[...S.requests].sort((a,b)=>(b.updated||0)-(a.updated||0));
+
+/* ---------- header ---------- */
+function roleBar(){
+  $('#roles').innerHTML=Object.entries(ROLES).map(([k,v])=>`<button type="button" data-r="${k}" aria-pressed="${k===role}">${v}</button>`).join('');
+}
+$('#roles').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;role=b.dataset.r;try{localStorage.setItem('fin-role',role)}catch(x){}roleBar();render()});
+
+/* ---------- view skeletons ---------- */
+const DASH={gm:'لوحة المدير العام',pd:'لوحة مدير المشاريع',pm:'لوحة مدير المشروع'};
+const kpiBlk=()=>`<div class="kpis" id="kpi"></div>`;
+const pipeBlk=()=>`<section class="band pipe"><div class="wrap"><h2>مسار الطلبات الآن</h2><p class="sub">عدد الطلبات وقيمتها عند كل مرحلة. المرحلة الحمراء بانتظارك. اضغط مرحلة لعرض طلباتها.</p><div class="steps" id="pipe"></div></div></section>`;
+const inboxBlk=t=>`<div class="card"><h3>${t}<span class="chip" id="inboxN"></span></h3><div class="list" id="inbox"></div></div>`;
+const notesBlk=()=>`<div class="card"><h3>آخر الإشعارات <button type="button" class="ghost" data-open-notes>عرض الكل</button></h3><div class="list" id="nlist"></div></div>`;
+const ledgerBlk=()=>`<section class="band" id="acc"><div class="wrap"><div class="head"><div><h2>حساب المشروع حسب البنود</h2><p>كل طلب يُعتمد نهائيًا يُقيد تلقائيًا تحت بنده.</p></div><label style="flex:0 1 320px">المشروع<select id="lp"></select></label></div><div id="ledger"></div></div></section>`;
+const allBlk=t=>`<section class="band" id="reqs"><div class="wrap"><div class="head"><h2>${t}</h2></div><div class="filters"><input id="fq" type="search" placeholder="بحث برقم الطلب أو الصنف أو المورد" aria-label="بحث"><select id="fs" aria-label="الحالة"><option value="">كل الحالات</option>${Object.entries(ST).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('')}</select><select id="fp" aria-label="المشروع"></select></div><div class="scroll"><table class="stack"><thead><tr><th>رقم الطلب</th><th>المشروع</th><th>البند</th><th>الأصناف</th><th>القيمة</th><th>الحالة</th><th>آخر تحديث</th></tr></thead><tbody id="all"></tbody></table></div></div></section>`;
+const projBlk=()=>`<section class="band" style="background:var(--soft)"><div class="wrap"><div class="cols"><div><h2>المشاريع</h2><p class="note" style="font-size:15px">أضف المشروع وميزانيته ليظهر في نماذج الطلبات وحسابات البنود.</p><div class="list" id="plist" style="margin-top:12px"></div></div><form class="card form" id="pf"><h3>مشروع جديد</h3><label>اسم المشروع<input id="pn" required maxlength="80"></label><div class="row2"><label>رمز المشروع<input id="pc" maxlength="20"></label><label>الميزانية (${CUR})<input id="pb" type="number" min="0" step="1000" inputmode="decimal"></label></div><button class="p" type="submit">إضافة المشروع</button></form></div></div></section>`;
+const newBlk=()=>`<form class="card form" id="nf"><h3>طلب مواد جديد</h3><div class="row2"><label>المشروع<select id="np" required></select></label><label>البند المحاسبي<select id="nc">${CATS.map(c=>`<option>${c}</option>`).join('')}</select></label></div><div id="nl" class="form"></div><div class="actions"><button type="button" id="addL">إضافة صنف</button></div><div class="row2"><label>مطلوب قبل<input id="nd" type="date"></label><label>مكان التوريد<input id="nw" maxlength="80" placeholder="الموقع أو المستودع"></label></div><label>ملاحظات<textarea id="nn" maxlength="500"></textarea></label><p class="msg" id="nm"></p><button class="p" type="submit">إرسال الطلب إلى مدير المشروع</button></form>`;
+
+function build(){
+  const r=role,h=[];
+  if(!S.projects.length&&got.projects){
+    h.push(`<section class="band"><div class="wrap welcome"><h2>لا توجد مشاريع بعد</h2><p>أضف أول مشروع وميزانيته، ثم يبدأ أمين المستودع برفع الطلبات. أو حمّل بيانات تجريبية لترى المسار كاملًا.</p><div class="actions"><button class="p" type="button" id="seed">تحميل بيانات تجريبية</button></div></div></section>`,projBlk());
+  }else if(DASH[r]){
+    h.push(`<section class="band"><div class="wrap"><div class="head"><div><h1 style="font-size:clamp(28px,3.4vw,40px)">${DASH[r]}</h1><p id="hsub"></p></div></div>${kpiBlk()}</div></section>`,pipeBlk());
+    h.push(`<section class="band"><div class="wrap cols">${r==='gm'?inboxBlk('آخر الطلبات المعتمدة'):inboxBlk('بانتظار اعتمادك')}${notesBlk()}</div></section>`);
+    h.push(ledgerBlk(),allBlk('كل الطلبات'));
+    if(r!=='pm')h.push(projBlk());
+  }else if(r==='store'){
+    h.push(`<section class="band"><div class="wrap cols">${newBlk()}<div class="form" style="gap:28px">${inboxBlk('معتمد وجاهز للاستلام')}${notesBlk()}</div></div></section>`,allBlk('الطلبات المقدمة'));
+  }else if(r==='eng'){
+    h.push(`<section class="band"><div class="wrap"><div class="head"><div><h1 style="font-size:clamp(28px,3.4vw,40px)">مهندس المشروع</h1><p>الطلبات المعتمدة تصلك هنا للمتابعة والتوريد للموقع.</p></div></div><div class="cols">${inboxBlk('طلبات معتمدة')}${notesBlk()}</div></div></section>`,allBlk('كل طلبات المشاريع'));
+  }else if(r==='buy'){
+    h.push(`<section class="band"><div class="wrap"><div class="head"><div><h1 style="font-size:clamp(28px,3.4vw,40px)">إدارة المشتريات</h1><p>سعّر الطلبات المعتمدة من مدير المشاريع وأرسلها له لاعتماد السعر.</p></div></div><div class="cols">${inboxBlk('بانتظار التسعير')}${notesBlk()}</div></div></section>`,allBlk('سجل الطلبات'));
+  }
+  $('#app').innerHTML=h.join('');
+  if($('#nl')){addLine();addLine()}
+}
+
+/* ---------- render data into containers ---------- */
+function opt(sel,items,all){
+  const el=$(sel);if(!el)return;const v=el.value;
+  el.innerHTML=(all?`<option value="">${all}</option>`:'')+items.map(p=>`<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('');
+  if([...el.options].some(o=>o.value===v))el.value=v;
+}
+function render(){
+  const vk=role+(S.projects.length?'f':'e');
+  if($('#app').dataset.k!==vk){$('#app').dataset.k=vk;build()}
+  const R=sorted(),ps=[...S.projects].sort((a,b)=>(a.at||0)-(b.at||0));
+  const unread=S.notes.filter(n=>(n.roles||[]).includes(role)&&!(n.read||[]).includes(role));
+  $('#bellN').textContent=unread.length||'';
+  opt('#np',ps);opt('#fp',ps,'كل المشاريع');opt('#lp',ps);
+  if($('#lp')&&!ledP&&ps[0])ledP=$('#lp').value=ps[0].id;
+  // KPIs
+  if($('#kpi')){
+    const ok=R.filter(r=>r.status==='ok'),run=R.filter(r=>FLOW.slice(0,5).includes(r.status));
+    const wait=R.filter(mine),m=new Date(),mo=ok.filter(r=>{const d=new Date(r.posted?.at||0);return d.getMonth()===m.getMonth()&&d.getFullYear()===m.getFullYear()});
+    $('#kpi').innerHTML=[
+      ['إجمالي المقيد على المشاريع',money(ok.reduce((s,r)=>s+total(r),0)),`${ok.length} طلب معتمد`],
+      ['قيد الإجراء',run.length,`${money(run.reduce((s,r)=>s+total(r),0))} مسعّر حتى الآن`],
+      ['بانتظار إجرائك',wait.length,wait.length?'افتح القائمة أدناه':'لا شيء معلّق',wait.length?'hot':''],
+      ['معتمد هذا الشهر',money(mo.reduce((s,r)=>s+total(r),0)),`${mo.length} طلب`]
+    ].map(k=>`<div class="kpi ${k[3]||''}"><small>${k[0]}</small><b>${esc(k[1])}</b><em>${esc(k[2])}</em></div>`).join('');
+    $('#hsub').textContent=`${S.projects.length} مشروع · ${S.requests.length} طلب`;
+  }
+  // pipeline
+  if($('#pipe')){
+    $('#pipe').innerHTML=FLOW.map(s=>{const a=R.filter(r=>r.status===s),v=a.reduce((x,r)=>x+total(r),0);
+      return `<button type="button" class="step ${ST[s][1]===role?'me':''} ${a.length?'':'zero'}" data-s="${s}"><i class="dot">${a.length}</i><b>${ST[s][0]}</b><span>${ST[s][1]?ROLES[ST[s][1]]:'في حساب المشروع'}${v?' · '+money(v):''}</span></button>`}).join('');
+  }
+  // inbox
+  if($('#inbox')){
+    let a;
+    if(role==='gm')a=R.filter(r=>r.status==='ok').slice(0,8);
+    else if(role==='store'||role==='eng')a=R.filter(r=>r.status==='ok'&&!(r.recv||{})[role]);
+    else a=R.filter(mine);
+    $('#inboxN').textContent=a.length;
+    $('#inbox').innerHTML=a.length?a.map(r=>`<button type="button" class="item" data-id="${esc(r.id)}"><b>${esc(r.no)} · ${esc(r.cat)}</b><span class="amt">${total(r)?money(total(r)):'غير مسعّر'}</span><small>${esc(pName(r.project))} · ${esc(itemsTxt(r))}</small></button>`).join(''):`<p class="empty">${role==='gm'?'لا توجد طلبات معتمدة بعد.':'لا توجد طلبات بانتظارك الآن.'}</p>`;
+  }
+  // notes
+  if($('#nlist')){
+    const a=S.notes.filter(n=>(n.roles||[]).includes(role)).sort((x,y)=>y.at-x.at).slice(0,6);
+    $('#nlist').innerHTML=a.length?a.map(noteItem).join(''):'<p class="empty">لا توجد إشعارات.</p>';
+  }
+  if($('#ndlg').open)renderNotes();
+  // ledger
+  if($('#ledger'))renderLedger();
+  // table
+  if($('#all')){
+    let a=R;const q=filt.q.trim();
+    if(role==='buy')a=a.filter(r=>!['pm1','pd1'].includes(r.status));
+    if(filt.s)a=a.filter(r=>r.status===filt.s);
+    if(filt.p)a=a.filter(r=>r.project===filt.p);
+    if(q)a=a.filter(r=>[r.no,r.cat,r.supplier,pName(r.project),itemsTxt(r)].join(' ').includes(q));
+    $('#all').innerHTML=a.length?a.map(r=>`<tr tabindex="0" data-id="${esc(r.id)}"><td class="n"><b>${esc(r.no)}</b></td><td>${esc(pName(r.project))}</td><td>${esc(r.cat)}</td><td>${esc(itemsTxt(r))}</td><td class="n">${total(r)?money(total(r)):'—'}</td><td>${chip(r)}</td><td class="n">${when(r.updated)}</td></tr>`).join(''):`<tr><td colspan="7" class="empty">لا توجد طلبات مطابقة.</td></tr>`;
+  }
+  if($('#plist')){
+    $('#plist').innerHTML=ps.length?ps.map(p=>{const sp=spent(p.id);return `<div class="item" style="cursor:default"><b>${esc(p.name)}${p.code?' · '+esc(p.code):''}</b><span class="amt">${money(sp)}</span><small>الميزانية ${p.budget?money(p.budget):'غير محددة'}</small></div>`}).join(''):'<p class="empty">لا توجد مشاريع.</p>';
+  }
+  if(openId)renderDlg();
+}
+const itemsTxt=r=>{const l=r.lines||[];return l.length?l[0].item+(l.length>1?` و${l.length-1} أخرى`:''):''};
+const chip=r=>`<span class="chip ${r.status==='ok'?'ok':r.status==='no'?'no':''} ${mine(r)?'me':''}">${ST[r.status]?.[0]||r.status}</span>`;
+const spent=pid=>S.requests.filter(r=>r.project===pid&&r.status==='ok').reduce((s,r)=>s+total(r),0);
+const noteItem=n=>`<button type="button" class="item ${(n.read||[]).includes(role)?'':'unread'}" data-note="${esc(n.id)}" data-id="${esc(n.req)}"><b>${esc(n.text)}</b><small>${when(n.at)}</small></button>`;
+
+function renderLedger(){
+  const p=proj(ledP)||S.projects[0];
+  if(!p){$('#ledger').innerHTML='<p class="empty">لا توجد مشاريع.</p>';return}
+  const ok=S.requests.filter(r=>r.project===p.id&&r.status==='ok').sort((a,b)=>(b.posted?.at||0)-(a.posted?.at||0));
+  const sp=ok.reduce((s,r)=>s+total(r),0),pend=S.requests.filter(r=>r.project===p.id&&['pd2','pm2'].includes(r.status)).reduce((s,r)=>s+total(r),0);
+  const by={};ok.forEach(r=>{by[r.cat]=by[r.cat]||{v:0,n:0};by[r.cat].v+=total(r);by[r.cat].n++});
+  const cats=Object.entries(by).sort((a,b)=>b[1].v-a[1].v),mx=cats[0]?.[1].v||1;
+  const pct=p.budget?Math.round(sp/p.budget*100):0;
+  $('#ledger').innerHTML=`<div class="ledger"><div><small style="color:var(--mute)">المقيد على ${esc(p.name)}</small><div class="big">${money(sp)}</div>${p.budget?`<div class="meter ${pct>100?'over':''}"><i style="width:${Math.min(pct,100)}%"></i></div><small style="color:var(--mute)">${pct}% من الميزانية ${money(p.budget)} · المتبقي ${money(p.budget-sp)}</small>`:'<p class="note">لم تُحدد ميزانية لهذا المشروع.</p>'}${pend?`<p class="note">بانتظار الاعتماد النهائي: ${money(pend)}</p>`:''}
+  <h3 style="margin-top:24px;margin-bottom:8px">البنود</h3>${cats.length?cats.map(([c,o],i)=>`<div class="cat"><span>${esc(c)}</span><div class="bar"><i class="${i?'':'top'}" style="width:${Math.max(2,o.v/mx*100)}%"></i></div><span><b>${money(o.v)}</b> <small>${o.n} طلب</small></span></div>`).join(''):'<p class="empty">لم يُقيد شيء على هذا المشروع بعد.</p>'}</div>
+  <div><h3 style="margin-bottom:8px">قيود الحساب</h3><div class="scroll"><table><thead><tr><th>التاريخ</th><th>الطلب</th><th>البند</th><th>المورد</th><th>المبلغ</th></tr></thead><tbody>${ok.length?ok.map(r=>`<tr tabindex="0" data-id="${esc(r.id)}"><td class="n">${when(r.posted?.at)}</td><td class="n">${esc(r.no)}</td><td>${esc(r.cat)}</td><td>${esc(r.supplier||'—')}</td><td class="n"><b>${money(total(r))}</b></td></tr>`).join(''):'<tr><td colspan="5" class="empty">لا قيود بعد.</td></tr>'}</tbody></table></div></div></div>`;
+}
+
+/* ---------- new request form ---------- */
+function addLine(){
+  const d=document.createElement('div');d.className='line';const i=Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+  d.innerHTML=`<label>الصنف والمواصفات<input class="li" id="li-${i}" maxlength="120" placeholder="مثال: حديد تسليح 16 مم"></label><label>الكمية<input class="lq" id="lq-${i}" type="number" min="0" step="any" inputmode="decimal"></label><label>الوحدة<select class="lu" id="lu-${i}">${UNITS.map(u=>`<option>${u}</option>`).join('')}</select></label><button type="button" class="rm" aria-label="حذف الصنف">×</button>`;
+  $('#nl').append(d);
+}
+async function submitNew(e){
+  e.preventDefault();
+  const lines=[...document.querySelectorAll('#nl .line')].map(d=>({item:d.querySelector('.li').value.trim(),qty:+d.querySelector('.lq').value,unit:d.querySelector('.lu').value})).filter(l=>l.item);
+  const m=$('#nm');
+  if(!$('#np').value){m.textContent='اختر المشروع.';return}
+  if(!lines.length){m.textContent='أضف صنفًا واحدًا على الأقل.';return}
+  if(lines.some(l=>!(l.qty>0))){m.textContent='أدخل كمية لكل صنف.';return}
+  m.textContent='';
+  const seq=S.requests.reduce((x,r)=>Math.max(x,+String(r.no).split('-').pop()||0),0)+1;
+  const now=Date.now();
+  const r={id:uid('r'),no:'PR-'+String(seq).padStart(4,'0'),project:$('#np').value,cat:$('#nc').value,lines,need:$('#nd').value,where:$('#nw').value.trim(),notes:$('#nn').value.trim(),status:'pm1',created:now,updated:now,hist:[{at:now,role:'store',act:'تقديم الطلب',note:$('#nn').value.trim()}]};
+  try{await put('requests',r);await notify(['pm'],`طلب جديد ${r.no} (${r.cat}) لمشروع ${pName(r.project)} بانتظار مراجعتك`,r.id)}catch(x){return}
+  $('#nf').reset();$('#nl').innerHTML='';addLine();addLine();toast(`أُرسل الطلب ${r.no} إلى مدير المشروع`);
+}
+
+/* ---------- request dialog ---------- */
+function openReq(id){if(!S.requests.some(r=>r.id===id))return;openId=id;openKey='';renderDlg();if(!$('#dlg').open)$('#dlg').showModal()}
+function renderDlg(){
+  const r=S.requests.find(x=>x.id===openId);if(!r){$('#dlg').close();return}
+  $('#dT').textContent=`${r.no} · ${r.cat}`;
+  $('#dS').textContent=`${pName(r.project)} · ${ST[r.status]?.[0]||''}${owner(r)?' — عند '+ROLES[owner(r)]:''}`;
+  const key=r.status+'|'+role+'|'+r.updated;
+  if(key===openKey)return;openKey=key;
+  const idx=r.status==='ok'?7:r.status==='no'?-1:FLOW.indexOf(r.status)+1;
+  const priced=r.status==='buy'&&role==='buy';
+  const rows=(r.lines||[]).map((l,i)=>`<tr><td>${esc(l.item)}</td><td class="n">${NF.format(l.qty)} ${esc(l.unit)}</td><td class="n">${priced?`<input id="pp-${i}" type="number" min="0" step="any" inputmode="decimal" value="${+l.price||''}" aria-label="سعر الوحدة" style="max-width:9em">`:l.price?money(l.price):'—'}</td><td class="n">${l.price?money(l.qty*l.price):'—'}</td></tr>`).join('');
+  const a=ACT[r.status]&&mine(r)?ACT[r.status]:null;
+  const recv=r.status==='ok'&&(role==='store'||role==='eng')&&!(r.recv||{})[role];
+  $('#dB').innerHTML=`
+  ${r.status==='no'?`<p class="chip no" style="justify-self:start">مرفوض</p>`:`<ol class="track">${TRACK.map((t,i)=>`<li class="${i<idx?'done':i===idx?'cur':''}">${t}</li>`).join('')}</ol>`}
+  <div class="scroll"><table class="stack"><thead><tr><th>الصنف</th><th>الكمية</th><th>سعر الوحدة</th><th>الإجمالي</th></tr></thead><tbody>${rows}</tbody></table></div>
+  <div class="tot"><span>إجمالي الطلب${r.supplier?' · المورد: '+esc(r.supplier):''}</span><span>${total(r)?money(total(r)):'لم يُسعّر بعد'}</span></div>
+  ${r.status==='ok'?`<p class="note" style="font-size:15px;margin:0">قُيد ${money(total(r))} على بند <b>${esc(r.cat)}</b> في حساب ${esc(pName(r.project))} بتاريخ ${when(r.posted?.at)}.${Object.keys(r.recv||{}).length?' تم الاستلام: '+Object.keys(r.recv).map(k=>ROLES[k]).join('، '):''}</p>`:''}
+  <div class="row2" style="font-size:15px">${r.need?`<div><small style="color:var(--mute)">مطلوب قبل</small><div>${esc(r.need)}</div></div>`:''}${r.where?`<div><small style="color:var(--mute)">مكان التوريد</small><div>${esc(r.where)}</div></div>`:''}${r.notes?`<div><small style="color:var(--mute)">ملاحظات الطلب</small><div>${esc(r.notes)}</div></div>`:''}</div>
+  ${a?`<div class="card form"><h3>إجراؤك كـ${ROLES[role]}</h3>${priced?`<label>المورد<input id="psup" maxlength="80" value="${esc(r.supplier||'')}"></label>`:''}<label>ملاحظة${a.some(x=>x.bad)?' (مطلوبة عند الرفض)':''}<textarea id="anote" maxlength="400"></textarea></label><p class="msg" id="amsg"></p><div class="actions">${a.map((x,i)=>`<button type="button" class="${x.p?'p':x.bad?'bad':''}" data-act="${i}">${x.l}</button>`).join('')}</div></div>`:''}
+  ${recv?`<div class="actions"><button type="button" class="p" id="recv">تأكيد الاستلام</button></div>`:''}
+  ${!a&&owner(r)?`<p class="note" style="margin:0">الطلب الآن عند ${ROLES[owner(r)]}.</p>`:''}
+  <div><h3 style="margin-bottom:10px">سجل الإجراءات</h3><ul class="hist">${(r.hist||[]).slice().reverse().map(h=>`<li><b>${esc(h.act)}</b><small>${ROLES[h.role]||''} · ${when(h.at)}</small>${h.note?`<q>${esc(h.note)}</q>`:''}</li>`).join('')}</ul></div>`;
+}
+async function doAct(i){
+  const r=S.requests.find(x=>x.id===openId);if(!r||!mine(r))return;
+  const a=ACT[r.status][i],note=($('#anote')?.value||'').trim(),m=$('#amsg');
+  if(a.bad&&!note){m.textContent='اكتب سبب الرفض.';return}
+  const n=clone(r),now=Date.now();
+  if(a.price){
+    const sup=$('#psup').value.trim();
+    n.lines.forEach((l,k)=>{l.price=+($('#pp-'+k)?.value||0)});
+    if(n.lines.some(l=>!(l.price>0))){m.textContent='أدخل سعر الوحدة لكل صنف.';return}
+    if(!sup){m.textContent='اكتب اسم المورد.';return}
+    n.supplier=sup;
+  }
+  n.status=a.to;n.updated=now;n.hist=[...(n.hist||[]),{at:now,role,act:a.l,note}];
+  if(a.to==='ok')n.posted={at:now,amount:total(n)};
+  document.querySelectorAll('[data-act]').forEach(b=>b.disabled=true);
+  try{
+    await put('requests',n);
+    const t=`${n.no} (${n.cat} — ${pName(n.project)})`;
+    if(a.to==='ok'){
+      await notify(['gm','pd','pm'],`اعتُمد الطلب ${t} وقُيد ${money(total(n))} على بند ${n.cat}`,n.id);
+      await notify(['store','eng'],`الطلب ${t} معتمد وجاهز للتوريد والاستلام`,n.id);
+    }else if(a.to==='no'){
+      await notify(['store','pm','pd'].filter(x=>x!==role),`رُفض الطلب ${t}: ${note}`,n.id);
+    }else{
+      await notify([ST[a.to][1]],`الطلب ${t} بانتظار ${ST[a.to][0]}${n.supplier&&a.price?' بقيمة '+money(total(n)):''}`,n.id);
+    }
+    toast(a.to==='ok'?`تم الاعتماد والقيد على بند ${n.cat}`:a.to==='no'?'تم رفض الطلب':`حُوّل الطلب إلى ${ROLES[ST[a.to][1]]}`);
+  }catch(x){document.querySelectorAll('[data-act]').forEach(b=>b.disabled=false)}
+}
+async function doRecv(){
+  const r=S.requests.find(x=>x.id===openId);if(!r)return;
+  const n=clone(r),now=Date.now();n.recv={...(n.recv||{}),[role]:now};n.updated=now;n.hist=[...(n.hist||[]),{at:now,role,act:'تأكيد الاستلام',note:''}];
+  try{await put('requests',n);await notify(['pm'],`${ROLES[role]} أكد استلام الطلب ${n.no}`,n.id);toast('تم تأكيد الاستلام')}catch(x){}
+}
+
+/* ---------- notifications ---------- */
+function renderNotes(){
+  const a=S.notes.filter(n=>(n.roles||[]).includes(role)).sort((x,y)=>y.at-x.at).slice(0,60);
+  $('#nS').textContent=ROLES[role];
+  $('#nL').innerHTML=a.length?a.map(noteItem).join(''):'<p class="empty">لا توجد إشعارات.</p>';
+}
+async function markRead(id){const n=S.notes.find(x=>x.id===id);if(!n||(n.read||[]).includes(role))return;const c=clone(n);c.read=[...(c.read||[]),role];try{await put('notes',c)}catch(e){}}
+
+/* ---------- projects & demo ---------- */
+async function addProject(e){
+  e.preventDefault();const name=$('#pn').value.trim();if(!name)return;
+  try{await put('projects',{id:uid('p'),name,code:$('#pc').value.trim(),budget:+$('#pb').value||0,at:Date.now()})}catch(x){return}
+  $('#pf').reset();toast('أُضيف المشروع');
+}
+async function seed(){
+  if(S.projects.length)return;
+  const b=$('#seed');if(b)b.disabled=true;
+  const t0=Date.now()-9*864e5,H=36e5,p1={id:uid('p'),name:'برج الياسمين السكني',code:'P-101',budget:4500000,at:t0},p2={id:uid('p'),name:'مستودعات الخمرة',code:'P-102',budget:2200000,at:t0+1};
+  const L=(i,q,u,pr)=>({item:i,qty:q,unit:u,price:pr||0});
+  const steps=['تقديم الطلب','رفع إلى مدير المشاريع','اعتماد وتحويل للمشتريات','إرسال التسعير لمدير المشاريع','اعتماد السعر وتحويله لمدير المشروع','اعتماد نهائي وقيد على المشروع'];
+  const who=['store','pm','pd','buy','pd','pm'];
+  const mk=(n,p,cat,lines,st,day,sup)=>{const k=st==='ok'?6:FLOW.indexOf(st)+1,at=t0+day*864e5;const hist=steps.slice(0,k).map((s,i)=>({at:at+i*5*H,role:who[i],act:s,note:''}));const r={id:uid('r'),no:'PR-'+String(n).padStart(4,'0'),project:p.id,cat,lines,need:'',where:p.name,notes:'',status:st,created:at,updated:hist[hist.length-1].at,hist,supplier:sup||''};if(st==='ok')r.posted={at:r.updated,amount:total(r)};return r};
+  const reqs=[
+    mk(1,p1,'حديد',[L('حديد تسليح 16 مم',42,'طن',2650),L('حديد تسليح 12 مم',18,'طن',2700)],'ok',0,'مؤسسة الراجحي للحديد'),
+    mk(2,p1,'خرسانة جاهزة',[L('خرسانة 350 كجم/سم²',260,'م³',245)],'ok',1,'مصنع خرسانة الشرق'),
+    mk(3,p1,'كهرباء',[L('كيبل 4×16 مم²',600,'م.ط',38),L('لوحة توزيع فرعية',6,'حبة',1850)],'ok',3,'شركة النور للتجهيزات'),
+    mk(4,p2,'حديد',[L('حديد تسليح 20 مم',30,'طن',2620)],'ok',2,'مؤسسة الراجحي للحديد'),
+    mk(5,p2,'بلوك وطوب',[L('بلوك أسمنتي 20 سم',12000,'حبة',3.1)],'ok',4,'مصنع البلوك الحديث'),
+    mk(6,p1,'سباكة',[L('مواسير UPVC قطر 4 إنش',220,'م.ط',41)],'pm2',6,'مؤسسة الخليج للسباكة'),
+    mk(7,p1,'عوازل',[L('عازل مائي لفائف 4 مم',140,'لفة',165)],'pd2',7,'العوازل المتحدة'),
+    mk(8,p2,'أخشاب وشدات',[L('ألواح بليوود 18 مم',300,'حبة')],'buy',7),
+    mk(9,p1,'دهانات',[L('دهان داخلي أبيض',90,'لتر')],'pd1',8),
+    mk(10,p2,'حديد',[L('حديد تسليح 12 مم',25,'طن')],'pm1',8)
+  ];
+  try{
+    await put('projects',p1);await put('projects',p2);
+    for(const r of reqs)await put('requests',r);
+    await notify(['gm','pd','pm'],'بيانات تجريبية: عشرة طلبات على مشروعين في مراحل مختلفة','');
+    toast('حُمّلت البيانات التجريبية');
+  }catch(x){if(b)b.disabled=false}
+}
+
+/* ---------- events ---------- */
+let msgT;function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(msgT);msgT=setTimeout(()=>e.classList.remove('on'),3200)}
+document.addEventListener('click',e=>{
+  const t=e.target;
+  if(t.closest('#seed'))return seed();
+  if(t.closest('#addL'))return addLine();
+  const rm=t.closest('.rm');if(rm){if(document.querySelectorAll('#nl .line').length>1)rm.parentElement.remove();return}
+  const ac=t.closest('[data-act]');if(ac)return doAct(+ac.dataset.act);
+  if(t.closest('#recv'))return doRecv();
+  if(t.closest('[data-open-notes]')){renderNotes();return $('#ndlg').showModal()}
+  const st=t.closest('[data-s]');if(st){filt.s=st.dataset.s;const fs=$('#fs');if(fs)fs.value=filt.s;render();$('#reqs')?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});return}
+  const nt=t.closest('[data-note]');if(nt){markRead(nt.dataset.note);if(nt.dataset.id){if($('#ndlg').open)$('#ndlg').close();openReq(nt.dataset.id)}return}
+  const it=t.closest('[data-id]');if(it&&!t.closest('#dlg'))return openReq(it.dataset.id);
+});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('tr[data-id]'))openReq(e.target.dataset.id)});
+document.addEventListener('submit',e=>{if(e.target.id==='nf')submitNew(e);else if(e.target.id==='pf')addProject(e)});
+document.addEventListener('input',e=>{if(e.target.id==='fq'){filt.q=e.target.value;render()}});
+document.addEventListener('change',e=>{const id=e.target.id;if(id==='fs'){filt.s=e.target.value;render()}else if(id==='fp'){filt.p=e.target.value;render()}else if(id==='lp'){ledP=e.target.value;renderLedger()}});
+$('#bell').addEventListener('click',()=>{renderNotes();$('#ndlg').showModal()});
+$('#dX').addEventListener('click',()=>$('#dlg').close());
+$('#nX').addEventListener('click',()=>$('#ndlg').close());
+$('#dlg').addEventListener('close',()=>{openId=null;openKey=''});
+$('#nAll').addEventListener('click',async()=>{for(const n of S.notes.filter(n=>(n.roles||[]).includes(role)&&!(n.read||[]).includes(role)))await markRead(n.id)});
+
+/* ---------- start ---------- */
+function startLocal(){local=true;loadLocal();got={projects:1,requests:1,notes:1};$('#mode').textContent='وضع تجريبي: البيانات محفوظة في هذا المتصفح فقط ولا يراها بقية المستخدمين.';render()}
+async function start(){
+  roleBar();
+  const c=window.claude;
+  if(!c||!c.use)return startLocal();
+  let timer;const d=await Promise.race([c.use('db').catch(()=>null),new Promise(r=>timer=setTimeout(()=>r('t'),10000))]);clearTimeout(timer);
+  if(!d||d==='t')return startLocal();
+  db=d;
+  const slow=setTimeout(()=>{$('#mode').textContent='تعذر الوصول لقاعدة البيانات حتى الآن، قد تكون البيانات المعروضة قديمة.'},10000);
+  const sub=(col,q)=>q.onSnapshot(s=>{S[col]=s.docs.map(x=>({...x.data(),id:x.id}));if(!s.metadata.fromCache){got[col]=1;if(got.projects&&got.requests&&got.notes){clearTimeout(slow);$('#mode').textContent=''}}if(got.projects||S.projects.length)render()},e=>{clearTimeout(slow);got[col]=1;$('#mode').textContent='انقطع الاتصال بقاعدة البيانات. أعد فتح الصفحة لاحقًا.';render()});
+  sub('projects',db.collection('projects'));
+  sub('requests',db.collection('requests'));
+  sub('notes',db.collection('notes').orderBy('at','desc').limit(300));
+}
+start();
+}
+</script>
+</body>
+</html>
