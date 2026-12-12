@@ -11,7 +11,7 @@ import { Login } from './src/Login';
 import { registerPush, unregisterPush } from './src/push';
 import { Requests } from './src/Requests';
 import { Settings } from './src/Settings';
-import { configured, Profile, supabase } from './src/supabase';
+import { configured, Profile, Site, supabase, TEAM } from './src/supabase';
 import { C, F, ROLES, s } from './src/theme';
 import { AskDialog, AskField, AskState, Btn, Chip, Toasts } from './src/ui';
 import { useData } from './src/useData';
@@ -145,6 +145,7 @@ function Main({ me, signOut }: { me: Profile; signOut: () => void }) {
             {data.sites.map((x) => <Chip key={x.id} label={x.name} on={site === x.id} count={tab === 'req' ? open(x.id) : 0} onPress={() => setSite(x.id)} />)}
           </View>
         )}
+        {tab !== 'set' && site !== 'all' && <SiteTeam site={data.sites.find((x) => x.id === site)} />}
         {tab === 'req' && <Requests me={me} data={data} site={site} wide={wide} ask={ask} toast={toast} />}
         {tab === 'acc' && <Accounts me={me} data={data} site={site} setSite={setSite} wide={wide} toast={toast} />}
         {tab === 'set' && <Settings me={me} data={data} toast={toast} />}
@@ -152,5 +153,28 @@ function Main({ me, signOut }: { me: Profile; signOut: () => void }) {
       <Toasts items={toasts} dismiss={(id) => setToasts((t) => t.filter((x) => x.id !== id))} />
       <AskDialog state={askState} close={() => setAskState(null)} />
     </SafeAreaView>
+  );
+}
+
+/** The selected site's team, shown above its requests and accounts. */
+function SiteTeam({ site }: { site?: Site }) {
+  if (!site) return null;
+  const filled = TEAM.filter(([k]) => site[k]);
+  return (
+    <View style={{ backgroundColor: C.card, borderRadius: 12, padding: 16, gap: 10 }}>
+      <Text style={{ color: C.ink, fontFamily: F.b, fontSize: 18 }}>فريق {site.name}</Text>
+      {filled.length === 0 ? (
+        <Text style={s.mute}>لم تُضف أسماء الفريق بعد. يضيفها المدير العام من الإعدادات.</Text>
+      ) : (
+        <View style={[s.row, { gap: 12 }]}>
+          {TEAM.map(([k, l]) => (
+            <View key={k} style={{ flexBasis: 200, flexGrow: 1, borderStartWidth: 3, borderStartColor: C.sky, paddingHorizontal: 12, paddingVertical: 2 }}>
+              <Text style={s.mute}>{l}</Text>
+              <Text style={[s.text, { fontFamily: F.m, color: site[k] ? C.ink : C.mute }]}>{site[k] || 'لم يُحدَّد'}</Text>
+            </View>
+          ))}
+        </View>
+      )}
+    </View>
   );
 }
