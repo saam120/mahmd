@@ -1,0 +1,23 @@
+{
+  "name": "ai-staff",
+  "version": "1.0.0",
+  "private": true,
+  "description": "خمسة موظفين بالذكاء الاصطناعي في تطبيق واحد: بريد، هاتف، وثلاثة للمبيعات",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/server.js"
+  },
+  "engines": {
+    "node": ">=20.6"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.20.0",
+    "express": "^5.3.0",
+    "imapflow": "^2.12.2",
+    "mailparser": "^3.15.4",
+    "nodemailer": "^10.6.6",
+    "twilio": "^6.4.0",
+    "zod": "^4.6.7"
+  }
+}

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الموظفون</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f6f5f2; --panel: #fff; --ink: #1c1b19; --muted: #6b6860; --line: #e4e1da;
+    --accent: #1f5f4a; --accent-soft: #e6efeb; --warn: #9a4a14; --warn-soft: #f7ebe1;
+    --r: 8px;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.6 "IBM Plex Sans Arabic", system-ui, sans-serif; }
+  header { padding: 24px 32px 16px; display: flex; flex-wrap: wrap; gap: 16px; align-items: baseline; justify-content: space-between; }
+  h1 { font-size: 22px; font-weight: 600; margin: 0; }
+  h2 { font-size: 17px; font-weight: 600; margin: 0 0 12px; }
+  main { padding: 0 32px 48px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { font-size: 13px; padding: 2px 12px; border-radius: 999px; background: var(--warn-soft); color: var(--warn); }
+  .chip.on { background: var(--accent-soft); color: var(--accent); }
+  .staff { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 16px; }
+  .card .who { font-weight: 600; }
+  .card .title { color: var(--accent); font-size: 13px; }
+  .card .does { color: var(--muted); font-size: 13px; margin: 4px 0 8px; }
+  .card .last { font-size: 13px; border-block-start: 1px solid var(--line); padding-block-start: 8px; }
+  nav { display: flex; gap: 4px; overflow-x: auto; border-block-end: 1px solid var(--line); }
+  nav button { flex: none; border: 0; background: none; padding: 8px 16px; font: inherit; color: var(--muted); cursor: pointer; border-block-end: 2px solid transparent; }
+  nav button.active { color: var(--ink); border-block-end-color: var(--accent); }
+  .count { font-size: 12px; background: var(--accent); color: #fff; border-radius: 999px; padding: 0 8px; margin-inline-start: 4px; }
+  .list { display: grid; gap: 12px; }
+  .muted { color: var(--muted); font-size: 13px; }
+  input, textarea, select { font: inherit; border: 1px solid var(--line); border-radius: 4px; padding: 8px; width: 100%; background: #fff; color: var(--ink); }
+  textarea { min-height: 160px; resize: vertical; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .row > * { flex: 1 1 160px; }
+  .actions { display: flex; gap: 8px; margin-block-start: 8px; }
+  .btn { border: 1px solid var(--accent); background: var(--accent); color: #fff; border-radius: 4px; padding: 4px 16px; font: inherit; cursor: pointer; }
+  .btn.ghost { background: none; color: var(--accent); }
+  .btn:disabled { opacity: .5; cursor: default; }
+  table { width: 100%; border-collapse: collapse; background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
+  th, td { text-align: start; padding: 8px 12px; border-block-end: 1px solid var(--line); vertical-align: top; font-size: 14px; }
+  th { font-weight: 500; color: var(--muted); }
+  td select { width: auto; padding: 4px; }
+  .score { font-weight: 600; }
+  details summary { cursor: pointer; }
+  .transcript p { margin: 4px 0; font-size: 14px; }
+  .empty { color: var(--muted); padding: 24px; text-align: center; background: var(--panel); border: 1px dashed var(--line); border-radius: var(--r); }
+  .tag { font-size: 12px; padding: 0 8px; border-radius: 4px; background: var(--accent-soft); color: var(--accent); }
+  .tag.urgent { background: var(--warn-soft); color: var(--warn); }
+  @media (max-width: 600px) { header, main { padding-inline: 16px; } table { display: block; overflow-x: auto; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>الموظفون الخمسة</h1>
+  <div class="chips" id="connected"></div>
+</header>
+<main>
+  <section class="staff" id="staff"></section>
+
+  <section>
+    <nav id="tabs">
+      <button data-tab="drafts" class="active">بانتظار موافقتك<span class="count" id="draftCount" hidden></span></button>
+      <button data-tab="leads">العملاء</button>
+      <button data-tab="calls">المكالمات</button>
+      <button data-tab="emails">البريد</button>
+      <button data-tab="activity">السجل</button>
+    </nav>
+    <div id="panel" style="padding-block-start:16px"></div>
+  </section>
+</main>
+<script>
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const when = (iso) => iso ? new Date(iso).toLocaleString("ar", { dateStyle: "short", timeStyle: "short" }) : "";
+let state = null, tab = "drafts";
+
+async function api(path, options = {}) {
+  const res = await fetch(path, { headers: { "Content-Type": "application/json" }, ...options, body: options.body && JSON.stringify(options.body) });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || res.statusText);
+  return data;
+}
+
+async function load() {
+  // لا نعيد الرسم أثناء الكتابة في حقل حتى لا يضيع ما كتبته.
+  if (document.activeElement?.matches("input, textarea, select")) return;
+  state = await api("/api/state");
+  render();
+}
+
+function render() {
+  const c = state.connected;
+  $("#connected").innerHTML = [
+    ["Claude", c.claude], ["قراءة البريد", c.inbox], ["إرسال البريد", c.send], ["الهاتف", c.phone],
+  ].map(([n, on]) => `<span class="chip ${on ? "on" : ""}">${n}: ${on ? "متصل" : "غير مُعدّ"}</span>`).join("")
+    + (c.autoSend ? `<span class="chip">الإرسال التلقائي مفعّل</span>` : "");
+
+  $("#staff").innerHTML = Object.values(state.staff).map((s) => {
+    const last = state.activity.find((a) => a.staff === s.name);
+    return `<div class="card"><div class="who">${esc(s.name)}</div><div class="title">${esc(s.title)}</div>
+      <div class="does">${esc(s.does)}</div>
+      <div class="last">${last ? `${esc(last.text)}<div class="muted">${when(last.at)}</div>` : `<span class="muted">لم يبدأ بعد</span>`}</div></div>`;
+  }).join("");
+
+  const pending = state.drafts.filter((d) => d.status === "بانتظار الموافقة");
+  $("#draftCount").hidden = !pending.length;
+  $("#draftCount").textContent = pending.length;
+  document.querySelectorAll("#tabs button").forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
+  $("#panel").innerHTML = views[tab]();
+}
+
+const views = {
+  drafts() {
+    const pending = state.drafts.filter((d) => d.status === "بانتظار الموافقة");
+    if (!pending.length) return `<div class="empty">لا شيء بانتظارك. الردود والعروض والمتابعات تظهر هنا قبل إرسالها.</div>`;
+    return `<div class="list">${pending.map((d) => `
+      <div class="card" data-draft="${d.id}">
+        <div class="row"><div><span class="tag">${esc(d.kind)}</span> من ${esc(d.staff)} إلى ${esc(d.to)}</div><div class="muted" style="text-align:end">${when(d.createdAt)}</div></div>
+        <input name="subject" value="${esc(d.subject)}" style="margin-block:8px">
+        <textarea name="body">${esc(d.body)}</textarea>
+        <div class="actions"><button class="btn" data-send>أرسل</button><button class="btn ghost" data-discard>تجاهل</button></div>
+      </div>`).join("")}</div>`;
+  },
+  leads() {
+    const form = `<form class="card" id="addLead" style="margin-block-end:12px"><h2>إضافة عميل</h2>
+      <div class="row"><input name="name" placeholder="الاسم"><input name="email" type="email" placeholder="البريد"><input name="phone" placeholder="الهاتف"></div>
+      <div class="row" style="margin-block-start:8px"><input name="interest" placeholder="ماذا يريد؟"><button class="btn" style="flex:0 0 auto">أضف وقيّم</button></div></form>`;
+    if (!state.leads.length) return form + `<div class="empty">لا يوجد عملاء بعد. يضيفهم يوسف وليلى تلقائياً من المكالمات والبريد.</div>`;
+    return form + `<table><thead><tr><th>العميل</th><th>يريد</th><th>التقييم</th><th>الخطوة التالية</th><th>المرحلة</th><th></th></tr></thead><tbody>
+      ${state.leads.map((l) => `<tr>
+        <td>${esc(l.name)}<div class="muted">${esc(l.email || l.phone)} · ${esc(l.source)}</div></td>
+        <td>${esc(l.needs || l.interest)}</td>
+        <td class="score">${l.score ?? "…"}/10</td>
+        <td>${esc(l.nextStep)}</td>
+        <td><select data-stage="${l.id}">${state.stages.map((s) => `<option ${s === l.stage ? "selected" : ""}>${s}</option>`).join("")}</select></td>
+        <td>${l.email ? `<button class="btn ghost" data-offer="${l.id}">اكتبي عرضاً</button>` : ""}</td>
+      </tr>`).join("")}</tbody></table>`;
+  },
+  calls() {
+    if (!state.calls.length) return `<div class="empty">لا مكالمات بعد.</div>`;
+    return `<div class="list">${state.calls.map((c) => `<div class="card">
+      <div class="row"><div><b>${esc(c.callerName || c.from)}</b> ${c.callbackNeeded ? `<span class="tag urgent">يحتاج اتصالاً</span>` : ""}</div>
+      <div class="muted" style="text-align:end">${when(c.createdAt)} · ${esc(c.status)}${c.duration ? ` · ${Math.round(c.duration / 60)} د` : ""}</div></div>
+      <p>${esc(c.summary)}</p>
+      <details><summary class="muted">نص المكالمة</summary><div class="transcript">${(c.transcript || []).map((t) => `<p><b>${esc(t.who)}:</b> ${esc(t.text)}</p>`).join("")}</div></details>
+    </div>`).join("")}</div>`;
+  },
+  emails() {
+    if (!state.emails.length) return `<div class="empty">لم تصل رسائل بعد.</div>`;
+    return `<table><thead><tr><th>من</th><th>الموضوع</th><th>التصنيف</th><th>الملخص</th><th>الوقت</th></tr></thead><tbody>
+      ${state.emails.map((e) => `<tr><td>${esc(e.fromName || e.from)}</td><td>${esc(e.subject)}</td>
+        <td><span class="tag ${e.urgent ? "urgent" : ""}">${esc(e.category)}</span></td><td>${esc(e.summary)}</td><td class="muted">${when(e.receivedAt)}</td></tr>`).join("")}
+      </tbody></table>`;
+  },
+  activity() {
+    const run = `<div class="actions" style="margin-block-end:12px"><button class="btn ghost" data-run="inbox">افحص البريد الآن</button><button class="btn ghost" data-run="followups">شغّل المتابعات الآن</button></div>`;
+    if (!state.activity.length) return run + `<div class="empty">السجل فارغ.</div>`;
+    return run + `<table><tbody>${state.activity.map((a) => `<tr><td style="width:120px"><b>${esc(a.staff)}</b></td><td>${esc(a.text)}</td><td class="muted" style="width:160px">${when(a.at)}</td></tr>`).join("")}</tbody></table>`;
+  },
+};
+
+async function act(button, fn) {
+  button.disabled = true;
+  try { await fn(); } catch (e) { alert(e.message); }
+  button.disabled = false;
+  document.activeElement?.blur();
+  await load();
+}
+
+document.addEventListener("click", (e) => {
+  const t = e.target.closest("button");
+  if (!t) return;
+  if (t.dataset.tab) { tab = t.dataset.tab; render(); return; }
+  const card = t.closest("[data-draft]");
+  if (t.hasAttribute("data-send")) act(t, () => api(`/api/drafts/${card.dataset.draft}/send`, { method: "POST",
+    body: { subject: card.querySelector("[name=subject]").value, body: card.querySelector("[name=body]").value } }));
+  if (t.hasAttribute("data-discard")) act(t, () => api(`/api/drafts/${card.dataset.draft}/discard`, { method: "POST" }));
+  if (t.dataset.offer) act(t, () => api(`/api/leads/${t.dataset.offer}/offer`, { method: "POST" }));
+  if (t.dataset.run) act(t, () => api(`/api/run/${t.dataset.run}`, { method: "POST" }));
+});
+document.addEventListener("change", (e) => {
+  if (e.target.dataset.stage) act(e.target, () => api(`/api/leads/${e.target.dataset.stage}`, { method: "PATCH", body: { stage: e.target.value } }));
+});
+document.addEventListener("submit", (e) => {
+  if (e.target.id !== "addLead") return;
+  e.preventDefault();
+  const body = Object.fromEntries(new FormData(e.target));
+  act(e.target.querySelector("button"), () => api("/api/leads", { method: "POST", body }));
+});
+
+load();
+setInterval(load, 10000);
+</script>
+</body>
+</html>
