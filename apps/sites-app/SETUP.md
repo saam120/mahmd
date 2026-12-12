@@ -14,7 +14,7 @@
 ## 1. قاعدة البيانات (Supabase، مجاني للبداية)
 
 1. أنشئ مشروعًا على supabase.com.
-2. من **SQL Editor** الصق محتوى `supabase/migrations/20261212000000_init.sql` وشغّله.
+2. من **SQL Editor** شغّل ملفات `supabase/migrations/` بالترتيب: `20261212000000_init.sql` ثم `20261213000000_site_team.sql`.
 3. من **Authentication ← Sign In / Providers ← Email**: اترك البريد مفعّلًا. إن أردت أن يدخل الموظف مباشرة بدون رسالة تأكيد فأوقف «Confirm email».
 
 ## 2. خادم الإشعارات (Edge Function)
@@ -91,5 +91,5 @@ npx eas-cli submit -p ios                          # يرفعه إلى TestFligh
 | `App.tsx` | الدخول والتنقل بين الصفحات |
 | `src/Requests.tsx` | طلبات المواد وسير الموافقة |
 | `src/Accounts.tsx` | أرصدة المواقع وكشف الحساب |
-| `src/Settings.tsx` | أسماء المواقع وأدوار الموظفين |
+| `src/Settings.tsx` | أسماء المواقع وفرقها (مدير المشروع، المهندس، مسئول العمال، أمين المستودع) وأدوار الموظفين |
 | `src/push.ts` | تسجيل الجوال لاستقبال الإشعارات |

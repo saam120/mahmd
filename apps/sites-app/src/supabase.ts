@@ -26,7 +26,17 @@ if (Platform.OS !== 'web') {
 
 export type Role = 'gm' | 'pm' | 'buy' | 'site';
 export type Profile = { id: string; full_name: string; role: Role | null; site_id: number | null };
-export type Site = { id: number; name: string };
+export type Site = {
+  id: number; name: string;
+  project_manager: string; engineer: string; labor_supervisor: string; storekeeper: string;
+};
+export type TeamKey = 'project_manager' | 'engineer' | 'labor_supervisor' | 'storekeeper';
+export const TEAM: [TeamKey, string][] = [
+  ['project_manager', 'مدير المشروع'],
+  ['engineer', 'مهندس المشروع'],
+  ['labor_supervisor', 'مسئول العمال'],
+  ['storekeeper', 'أمين المستودع'],
+];
 export type Item = { n: string; q: string; u: string };
 export type Status = 'pending' | 'approved' | 'rejected' | 'done';
 export type Request = {
