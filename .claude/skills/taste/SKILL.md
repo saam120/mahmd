@@ -67,16 +67,17 @@ These are brands the user admires. Learn the principles behind them; never copy 
 - Obsessive finish: pixel-perfect alignment, smooth, purposeful motion, and every state and edge considered.
 - Interfaces that defer to content: clear hierarchy, familiar controls, depth used only to explain what's on top.
 
-**Strix (the open-source AI security agent)**
-- Built for developers and security teams: the design feels like a serious technical tool, credible and precise, never hype.
-- Dark-first, terminal-inspired surfaces: near-black backgrounds, crisp light text, and one sharp accent colour that marks status and action.
-- Monospace type for code, commands and findings, paired with a clean sans for headlines and prose.
-- Show the real thing working: the agent running, real output, real findings with severity and proof, not abstract illustrations.
-- Plain, direct copy that says exactly what it does and how. Concrete claims backed by evidence; no fear-mongering.
-- Get-started paths up front: a one-line install, a copyable command, open source and docs one click away.
-- Information-dense but orderly: clear hierarchy, tight alignment, status colours used consistently (critical, warning, passed).
+**Strix (the open-source AI pentesting agent, strix.ai)**
+- Built for developers and security teams: it reads as a serious technical tool, credible and precise. The headline says plainly what it is ("AI agents for penetration testing"), with no hype.
+- Near-black surfaces with crisp white type. The brand itself is monochrome (a clean grotesque sans, a blocky "S" mark, thin horizontal scan-lines as the only ornament); colour is kept for meaning inside the product.
+- In the product, colour has a job: green for field labels, prompts and success ticks, orange-red for severity and scores. Severity is a word and a number (HIGH, CVSS 7.1), not just a colour.
+- Monospace for everything the agent outputs (commands, endpoints, findings); the clean sans is for headlines and prose.
+- Show the real thing working: the hero visual is an actual terminal session confirming a real exploit, followed by a structured report (title, severity, CVSS score and vector, endpoint, method, description). Proof, not illustration.
+- Every claim is backed by evidence: each finding comes with a working proof of concept and reproduction steps, contrasted with the false positives of older scanners.
+- Getting started takes one copyable line (`curl -sSL https://strix.ai/install | bash`, then `strix --target ./app`), with clear paths for open source, cloud and enterprise, plus CI and coding-agent integrations.
+- Dense but orderly: many capabilities, each under a clear heading, with tight alignment and labels that stay consistent.
 
-**Choosing between them.** Figma's principles suit tools for professionals and makers: restraint, precision, the product as hero. Canva's suit products for everyone: warmth, examples, guidance. Apple's suit anything that should feel premium and considered: focus, space and finish. Strix's suit developer and security tools: dark, technical and evidence-led, with the real output shown. Use whichever fits the audience, or combine them: Apple's focus and finish, Figma's clarity, Canva's warmth and examples, and Strix's technical credibility for developer tools.
+**Choosing between them.** Figma's principles suit tools for professionals and makers: restraint, precision, the product as hero. Canva's suit products for everyone: warmth, examples, guidance. Apple's suit anything that should feel premium and considered: focus, space and finish. Strix's suit developer and security tools: dark and monochrome, technical and evidence-led, with the real output shown and colour reserved for meaning. Use whichever fits the audience, or combine them: Apple's focus and finish, Figma's clarity, Canva's warmth and examples, and Strix's technical credibility for developer tools.
 
 When a brief has no stated style, lean toward these principles.
 
