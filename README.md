@@ -118,3 +118,18 @@ To update, from a newer upstream checkout run
 `CODEX_HOME=<tmp> bash codex-skill/scripts/install.sh`, copy
 `<tmp>/skills/cli-anything/` here without `agents/`, `tests/` and the install
 scripts, and add the repo's `LICENSE`.
+
+## Supabase skills
+
+`.claude/skills/supabase/` and `.claude/skills/supabase-postgres-best-practices/`
+come from [supabase-community/supabase-plugin](https://github.com/supabase-community/supabase-plugin)
+(v0.1.17, commit `016bf5b`), Supabase's official plugin for coding agents.
+`supabase` covers Supabase work in general (database, auth, Edge Functions,
+Realtime, Storage, the CLI and MCP server, debugging); `supabase-postgres-best-practices`
+holds Supabase's Postgres rules for schema, migrations, RLS, indexes and query
+performance. MIT, as declared in the plugin manifest and the skill's front
+matter; upstream ships no separate license file. The plugin's other part, the
+Supabase MCP server, is already in `.mcp.json`.
+
+To update, copy `skills/supabase/` and `skills/supabase-postgres-best-practices/`
+from a newer checkout of the upstream repo.
