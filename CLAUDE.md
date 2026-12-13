@@ -39,6 +39,13 @@ To judge any page, render it first: `node .claude/skills/taste/scripts/screensho
 - It has already been through an unslop pass. Keep it quiet: no glow blobs, gradients or looping motion; snow only in the hero; spacing on a 4px scale; captions always visible; use logical properties (`inline-start`, not `left`) so RTL holds.
 - `site/images/` are the user's personal photos of real people. Don't replace them with stock or generated images, and don't publish the page anywhere without asking.
 
+## The ERP (`docs/erp/`)
+
+- `docs/erp/index.html` is the user's Arabic contracting ERP ("فدوه للمقاولات"), one self-contained file with the supabase-js bundle (MIT) inlined. GitHub Pages serves the `docs/` folder only, so `site/` stays unpublished.
+- Data and login live in Supabase: `config.js` holds the project URL and the public anon key (never a `service_role` key); `supabase_setup.sql` creates the tables, RLS and functions; `README.md` is the setup guide in Arabic.
+- Online (`requireCloud: true`) it refuses to run without Supabase; the same file opened alone falls back to the old local mode.
+- Escape any user text that goes into HTML with `esc()`.
+
 ## Cloud sessions
 
 - Sessions run in a temporary container: anything not committed and pushed is lost.
