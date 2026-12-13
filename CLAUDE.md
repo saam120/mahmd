@@ -28,7 +28,7 @@ A personal toolkit, not an app. There is no build, no package manager and no tes
 
 ## Taste skill
 
-`.claude/skills/taste/` is the one skill written for this repo, and the user's own standards: the "user's references" section in `SKILL.md` lists what they admire (Figma, Canva, Apple and Strix, the open-source AI security agent) and when each fits. Add new references there when the user names one.
+`.claude/skills/taste/` is the one skill written for this repo, and the user's own standards: the "user's references" section in `SKILL.md` lists what they admire (Figma, Canva, Apple and Strix, the open-source AI pentesting agent) and when each fits. Add new references there when the user names one.
 
 To judge any page, render it first: `node .claude/skills/taste/scripts/screenshot.js <url-or-file> <out-dir>` saves desktop (1440px) and phone (390px) screenshots. Write them to the scratchpad unless asked to keep them.
 
